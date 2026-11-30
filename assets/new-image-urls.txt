@@ -32,3 +32,6 @@
 87 https://images.openai.com/static-rsc-4/uW8KooAcxeA8zFHhmoTVPuejEQx5wMwoP64H9mJUwkCyJB0k0NN-d88vqxx9OkExXy4ChOfBR3xCvtSJ8Yyd3BJoXrXturnK_f3ygSTXCje7SauNFUGfPVepbPxJjmnppuB66pdz60iJvW3ozISqNM2ojQwnDhFbQrqX9Hw0BJw?purpose=inline
 88 https://images.openai.com/static-rsc-4/7BpxGasmWMGGcLYqk5YMO9A9Eu2Rzkj1QnDmVONxB_AJyhtyqIC3oqVbsTZt00WGT1wBYMyJ3JAOkj4z6WUTlnhyGEUMt-FTI99ssUWGtsKaJQ_Jbzw1bz6AvhLHsokTpEUJdCwirX23p64bVFK_0za2udDyO2HHJKrIGcoO5IE?purpose=inline
 89 https://images.openai.com/static-rsc-4/UlEVDwXjfhXXNRwd8Jbr1CZHOVCpMhyxx_m7WmBWzXY3DHqG_weFga8UDAd-hx1aM6vB7p2U0BuguGdUlFT2iG68XheQ_ki6sWR3mge2BLVo8_ZG6yyDdXNkAchljNRvFyuJQolDF9erRRCLSxsdX5MKkJCdUWIRsvVeTkchXAY?purpose=inline
+# 추가 보강 (2026-11-30): 유후인 갤러리 — 사진이 겹치지 않도록 위키미디어 공용(퍼블릭 도메인) 사진 추가
+# 90 유후인 긴린코 호수 (Lake Kinrin in Yufuin, Oita — Aug 24, 2018, 촬영 HyunJae Park, Public domain)
+https://commons.wikimedia.org/wiki/File:Lake_Kinrin_in_Yufuin,_Oita_-_Aug_24,_2018_(1).jpg
