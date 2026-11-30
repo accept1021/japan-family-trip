@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🇯🇵 우리 가족의 일본 여행 선택 페이지</title>
-<meta name="description" content="이번 설날, 우리 가족이 갈 일본 여행지 4곳(나고야+시라카와고, 시즈오카+후지노미야+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키)을 사진으로 비교하고 아이들이 직접 투표하는 페이지.">
+<meta name="description" content="이번 설날, 우리 가족이 갈 일본 여행지 7곳(나고야+시라카와고, 시즈오카+후지노미야+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키, 벳푸+유후인+아프리칸 사파리, 돗토리+요나고+마쓰에, 히로시마+미야지마)을 사진으로 비교하고 아이들이 직접 투표하는 페이지. 렌터카 없이 대중교통으로 가는 일정이에요.">
 <meta name="theme-color" content="#0b1736">
 <meta property="og:title" content="🇯🇵 우리 가족의 일본 여행 선택 페이지">
-<meta property="og:description" content="이번 설날 어디로 떠나볼까? 사진으로 구경하고 우리 가족 여행지를 골라보세요.">
+<meta property="og:description" content="이번 설날 어디로 떠나볼까? 일본 후보 7곳을 사진으로 구경하고 우리 가족 여행지를 골라보세요.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%87%AF%F0%9F%87%B5%3C/text%3E%3C/svg%3E">
 <style>
@@ -80,6 +80,7 @@ main{padding:10px 0 60px}
 .act p{font-size:14.5px;color:var(--ink2);margin-top:3px}
 .foods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .foods.threeup{grid-template-columns:repeat(3,1fr)}
+.foods.twoup{grid-template-columns:repeat(2,1fr);max-width:640px}
 .food{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .food figure{margin:0;background:#eef2f8}
 .food img{width:100%;aspect-ratio:1/1;object-fit:cover}
@@ -101,6 +102,7 @@ main{padding:10px 0 60px}
 .vote .vlead{text-align:center;color:#dbe6f7;margin-top:8px;font-size:15.5px}
 .vstep{margin-top:22px;background:rgba(255,255,255,.98);color:var(--ink);border-radius:16px;padding:16px}
 .vstep h3{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.vstep h3 .cnt{margin-left:auto;font-size:13px;font-weight:800;color:#1e3a8a;background:#eaf1ff;border-radius:999px;padding:3px 10px}
 .vstep h3 span.n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px}
 .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .opt{position:relative;display:flex;cursor:pointer}
@@ -151,6 +153,10 @@ td .tname{font-weight:800;font-size:15.5px;display:flex;gap:7px;align-items:cent
 td.cnum{width:44px;white-space:nowrap}
 td.cname{min-width:168px}
 td .t1{color:var(--ink2);font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.pill.p3{background:#dcfce7;color:#166534}
+.pill.p2{background:#fef3c7;color:#92400e}
+.pill.p1{background:#e2e8f0;color:#334155}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:18px}
 .linkcard{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;
   border:1px solid var(--line);border-radius:16px;padding:15px 16px;background:#fff;box-shadow:var(--shadow)}
@@ -187,6 +193,7 @@ footer a{color:#475467}
   .step{width:20px;height:20px;font-size:12px;margin:0}
   .foods{grid-template-columns:1fr 1fr;gap:8px}
   .foods.threeup{grid-template-columns:1fr 1fr}
+  .foods.twoup{grid-template-columns:1fr 1fr}
   .food h5{font-size:14px}
   .food p{font-size:12.5px}
   .opts{grid-template-columns:1fr 1fr}
@@ -211,20 +218,23 @@ footer a{color:#475467}
 <a class="skip" href="#vote">투표로 바로 가기</a>
 <header class="hero">
   <div class="wrap hero-inner">
-    <p class="kicker">설날 연휴 · 가족 여행 후보 4곳</p>
+    <p class="kicker">설날 연휴 · 가족 여행 후보 7곳</p>
     <h1>🇯🇵 우리 가족의 일본 여행 선택 페이지</h1>
     <p class="hero-sub">이번 설날 어디로 떠나볼까?</p>
-    <p class="hero-lead">이번 설날에는 일본으로 여행을 떠나요! 눈 덮인 마을, 커다란 후지산, 신기한 동물과 맛있는 음식까지. 사진을 구경하고 가장 가고 싶은 곳을 골라보세요.</p>
+    <p class="hero-lead">이번 설날에는 일본으로 여행을 떠나요! 눈 덮인 마을, 커다란 후지산, 사자와 기린이 있는 사파리, 바다 위의 빨간 문까지. 사진을 구경하고 가장 가고 싶은 곳을 골라보세요.</p>
     <div class="hero-pics">
       <figure><img class="" src="./assets/images/04.jpg" srcset="./assets/images/04-s.jpg 420w, ./assets/images/04.jpg 1000w" sizes="(max-width:640px) 30vw, 280px" width="1000" height="667" alt="눈 덮인 시라카와고 마을" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
-      <figure><img class="" src="./assets/images/02.jpg" srcset="./assets/images/02-s.jpg 420w, ./assets/images/02.jpg 1000w" sizes="(max-width:640px) 30vw, 280px" width="1000" height="667" alt="호수 너머의 후지산" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
-      <figure><img class="" src="./assets/images/03.jpg" srcset="./assets/images/03-s.jpg 420w, ./assets/images/03.jpg 1000w" sizes="(max-width:640px) 30vw, 280px" width="1000" height="667" alt="겨울밤 하코다테 야경" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <figure><img class="" src="./assets/images/15.jpg" srcset="./assets/images/15-s.jpg 420w, ./assets/images/15.jpg 720w" sizes="(max-width:640px) 30vw, 280px" width="720" height="486" alt="호수 너머의 후지산" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <figure><img class="" src="./assets/images/61.jpg" srcset="./assets/images/61-s.jpg 420w, ./assets/images/61.jpg 1000w" sizes="(max-width:640px) 30vw, 280px" width="1000" height="676" alt="아프리칸 사파리의 사자" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
     </div>
     <nav class="quick" aria-label="지역 바로가기">
       <a href="#nagoya">❄️ ① 나고야 + 시라카와고</a>
       <a href="#shizuoka">🗻 ② 시즈오카 + 후지노미야 + 후지산</a>
       <a href="#hakodate">🐒 ③ 하코다테 + 아오모리 근교</a>
       <a href="#kitakyushu">🐧 ④ 기타큐슈 + 시모노세키</a>
+      <a href="#beppu">🦁 ⑤ 벳푸 + 유후인 + 아프리칸 사파리</a>
+      <a href="#tottori">🏜️ ⑥ 돗토리 + 요나고 + 마쓰에</a>
+      <a href="#hiroshima">🦌 ⑦ 히로시마 + 미야지마</a>
       <a class="vote" href="#vote">🏆 우리 가족 투표</a>
     </nav>
   </div>
@@ -293,7 +303,7 @@ footer a{color:#475467}
   </div>
   <div class="twocol">
     <div class="rec"><h5>이런 친구에게 추천!</h5><p>눈사람을 만들고 싶고, 레고와 기차, 놀이기구도 좋아하는 어린이!</p></div>
-    <div class="note"><h5>부모님 참고 메모</h5><p>시라카와고는 나고야에서 차량으로 약 2시간 30분 거리라 이동시간이 필요해요.</p></div>
+    <div class="note"><h5>부모님 참고 메모</h5><p>렌터카 없이 여행하는 일정이에요. 시라카와고는 나고야에서 직행 고속버스나 일일 버스투어로 다녀오는 편이 편해요(편도 약 3시간). 레고랜드·철도박물관·수족관은 전철과 버스로 갈 수 있어요.</p></div>
   </div>
 </section>
 
@@ -511,20 +521,210 @@ footer a{color:#475467}
   </div>
   <div class="twocol">
     <div class="rec"><h5>이런 친구에게 추천!</h5><p>배 타는 것을 좋아하고, 수족관과 펭귄을 보고 싶고, 맛있는 초밥도 먹고 싶은 어린이!</p></div>
-    <div class="note"><h5>부모님 참고 메모</h5><p>가라토시장과 모지코 사이에는 약 5분짜리 페리가 있어요. 쓰노시마는 자동차 이동을 추천해요.</p></div>
+    <div class="note"><h5>부모님 참고 메모</h5><p>가라토시장과 모지코 사이에는 약 5분짜리 페리가 있어요. 모지코 레트로·가라토시장·가이쿄칸 수족관·고쿠라성은 JR과 시내버스로 모두 갈 수 있지만, 쓰노시마대교는 대중교통만으로 왕복하기 어려워 이번 여행에서는 빼는 편이 좋아요. 페리 운항 시간과 가라토시장 영업일을 미리 확인하세요.</p></div>
+  </div>
+</section>
+
+<section class="region" id="beppu" style="--c:#f97316" aria-labelledby="h-beppu">
+  <div class="region-head">
+    <span class="num" aria-hidden="true">⑤</span>
+    <div><h2 id="h-beppu">🦁 벳푸 + 유후인 + 아프리칸 사파리</h2>
+      <p class="tagline">동물 사파리와 신기한 온천</p></div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Beppu+Onsen+Japan" target="_blank" rel="noopener">📍 지도에서 보기</a>
+  </div>
+  <h3 class="headline">🦁 동물 사파리와 신기한 온천 여행!</h3>
+  <div class="intro">
+    <h4>여기는 어떤 곳일까?</h4>
+    <p>일본에서도 온천으로 아주 유명한 곳이에요. 땅에서 뜨거운 수증기가 올라오고 신기한 색깔의 온천도 있어요. 조금 이동하면 사자와 기린에게 먹이를 주는 사파리도 있고, 동화 같은 마을 유후인도 만날 수 있어요.</p>
+  </div>
+  <div class="gallery">
+    <figure><img class="" src="./assets/images/60.jpg" srcset="./assets/images/60-s.jpg 420w, ./assets/images/60.jpg 1000w" sizes="(max-width:640px) 31vw, 300px" width="1000" height="667" alt="김이 올라오는 벳푸 지옥온천의 하늘색 연못" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+    <figure><img class="" src="./assets/images/62.jpg" srcset="./assets/images/62-s.jpg 420w, ./assets/images/62.jpg 1000w" sizes="(max-width:640px) 31vw, 300px" width="1000" height="665" alt="돌고래가 뛰노는 우미타마고 수족관" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+    <figure><img class="" src="./assets/images/65.jpg" srcset="./assets/images/65-s.jpg 420w, ./assets/images/65.jpg 1000w" sizes="(max-width:640px) 31vw, 300px" width="1000" height="666" alt="동화 속 마을 같은 유후인 거리" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+  </div>
+  <h4 class="block-title">가서 할 수 있는 재미있는 것</h4>
+  <div class="acts">
+    <article class="act">
+      <figure><img class="" src="./assets/images/61.jpg" srcset="./assets/images/61-s.jpg 420w, ./assets/images/61.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="676" alt="벳푸 + 유후인 + 아프리칸 사파리 체험 1: 규슈 자연동물공원 아프리칸 사파리" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">1</span>
+        <div><h5>규슈 자연동물공원 아프리칸 사파리</h5><p>사파리 버스를 타고 사자, 코끼리, 기린에게 먹이를 주는 체험을 해요!</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/63.jpg" srcset="./assets/images/63-s.jpg 420w, ./assets/images/63.jpg 800w" sizes="(max-width:640px) 45vw, 320px" width="800" height="600" alt="벳푸 + 유후인 + 아프리칸 사파리 체험 2: 벳푸 지옥온천" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">2</span>
+        <div><h5>벳푸 지옥온천</h5><p>파란색, 빨간색 등 신기한 색깔의 뜨거운 온천을 구경해요.</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/64.jpg" srcset="./assets/images/64-s.jpg 420w, ./assets/images/64.jpg 640w" sizes="(max-width:640px) 45vw, 320px" width="640" height="480" alt="벳푸 + 유후인 + 아프리칸 사파리 체험 3: 우미타마고 수족관" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">3</span>
+        <div><h5>우미타마고 수족관</h5><p>돌고래와 바다 동물들을 만나요.</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/65.jpg" srcset="./assets/images/65-s.jpg 420w, ./assets/images/65.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="666" alt="벳푸 + 유후인 + 아프리칸 사파리 체험 4: 유후인 플로럴 빌리지" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">4</span>
+        <div><h5>유후인 플로럴 빌리지</h5><p>동화 속 작은 마을 같은 예쁜 상점들을 구경해요.</p></div></div>
+    </article>
+  </div>
+  <h4 class="block-title">🍡 벳푸와 유후인에서 먹어볼 음식</h4>
+  <div class="foods">
+    <article class="food">
+      <figure><img class="" src="./assets/images/66.jpg" srcset="./assets/images/66-s.jpg 420w, ./assets/images/66.jpg 1000w" sizes="(max-width:640px) 45vw, 240px" width="1000" height="667" alt="토리텐 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>토리텐</h5><p>바삭한 닭고기 튀김</p></div>
+    </article>
+    <article class="food">
+      <figure><img class="" src="./assets/images/67.jpg" srcset="./assets/images/67-s.jpg 420w, ./assets/images/67.jpg 670w" sizes="(max-width:640px) 45vw, 240px" width="670" height="443" alt="지고쿠무시 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>지고쿠무시</h5><p>온천 증기로 쪄낸 음식</p></div>
+    </article>
+    <article class="food">
+      <figure><img class="" src="./assets/images/68.jpg" srcset="./assets/images/68-s.jpg 420w, ./assets/images/68.jpg 640w" sizes="(max-width:640px) 45vw, 240px" width="640" height="480" alt="당고지루 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>당고지루</h5><p>넓적한 면 같은 경단이 들어간 국물</p></div>
+    </article>
+    <article class="food">
+      <figure><img class="" src="./assets/images/69.jpg" srcset="./assets/images/69-s.jpg 420w, ./assets/images/69.jpg 640w" sizes="(max-width:640px) 45vw, 240px" width="640" height="480" alt="유후인 롤케이크 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>유후인 롤케이크</h5><p>부드럽고 달콤한 디저트</p></div>
+    </article>
+  </div>
+  <div class="twocol">
+    <div class="rec"><h5>이런 친구에게 추천!</h5><p>동물에게 먹이를 주고, 신기한 색깔 온천도 구경하고, 맛있는 디저트도 먹고 싶은 어린이!</p></div>
+    <div class="note"><h5>부모님 참고 메모</h5><p>추천 일정은 벳푸 3박 + 유후인 2박이에요. 아프리칸 사파리는 벳푸역에서 버스로 약 50분, 우미타마고 수족관과 지옥온천은 시내버스, 유후인은 벳푸에서 직행버스로 약 50분 걸려요. 렌터카 없이도 다닐 수 있지만 유후인행 버스 시간표를 미리 확인해 두는 게 좋아요.</p></div>
+  </div>
+</section>
+
+<section class="region" id="tottori" style="--c:#ca8a04" aria-labelledby="h-tottori">
+  <div class="region-head">
+    <span class="num" aria-hidden="true">⑥</span>
+    <div><h2 id="h-tottori">🏜️ 돗토리 + 요나고 + 마쓰에</h2>
+      <p class="tagline">모래언덕과 코난, 만화 여행</p></div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Tottori+Sand+Dunes+Japan" target="_blank" rel="noopener">📍 지도에서 보기</a>
+  </div>
+  <h3 class="headline">🏜️ 일본에서 사막을 만나고 요괴를 찾아요!</h3>
+  <div class="intro">
+    <h4>여기는 어떤 곳일까?</h4>
+    <p>일본에 사막처럼 넓은 모래언덕이 있다는 사실 알고 있나요? 모래언덕에서 놀고, 만화 속 요괴와 명탐정 코난도 만날 수 있는 곳이에요. 조금 더 가면 호수 위에 떠 있는 마쓰에성도 있어요.</p>
+  </div>
+  <div class="gallery">
+    <figure><img class="" src="./assets/images/70.jpg" srcset="./assets/images/70-s.jpg 420w, ./assets/images/70.jpg 960w" sizes="(max-width:640px) 31vw, 300px" width="960" height="960" alt="낙타와 함께 걷는 돗토리 사구" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+    <figure><img class="" src="./assets/images/71.jpg" srcset="./assets/images/71-s.jpg 420w, ./assets/images/71.jpg 1000w" sizes="(max-width:640px) 31vw, 300px" width="1000" height="762" alt="길을 따라 서 있는 요괴 동상" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+    <figure><img class="" src="./assets/images/72.jpg" srcset="./assets/images/72-s.jpg 420w, ./assets/images/72.jpg 640w" sizes="(max-width:640px) 31vw, 300px" width="640" height="427" alt="눈을 쓰고 있는 마쓰에성" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+  </div>
+  <h4 class="block-title">가서 할 수 있는 재미있는 것</h4>
+  <div class="acts">
+    <article class="act">
+      <figure><img class="" src="./assets/images/73.jpg" srcset="./assets/images/73-s.jpg 420w, ./assets/images/73.jpg 720w" sizes="(max-width:640px) 45vw, 320px" width="720" height="480" alt="돗토리 + 요나고 + 마쓰에 체험 1: 돗토리 사구" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">1</span>
+        <div><h5>돗토리 사구</h5><p>엄청나게 큰 모래언덕을 걸으며 낙타도 만날 수 있어요. 모래 썰매도 즐길 수 있어요.</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/74.jpg" srcset="./assets/images/74-s.jpg 420w, ./assets/images/74.jpg 720w" sizes="(max-width:640px) 45vw, 320px" width="720" height="718" alt="돗토리 + 요나고 + 마쓰에 체험 2: 미즈키 시게루 로드" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">2</span>
+        <div><h5>미즈키 시게루 로드</h5><p>일본 만화에 나오는 신기한 요괴 동상들을 찾아봐요!</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/75.jpg" srcset="./assets/images/75-s.jpg 420w, ./assets/images/75.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="750" alt="돗토리 + 요나고 + 마쓰에 체험 3: 코난 마을" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">3</span>
+        <div><h5>코난 마을</h5><p>명탐정 코난의 작가가 태어난 마을이에요. 코난 캐릭터와 기념사진을 찍어요.</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/76.jpg" srcset="./assets/images/76-s.jpg 420w, ./assets/images/76.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="667" alt="돗토리 + 요나고 + 마쓰에 체험 4: 마쓰에성" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">4</span>
+        <div><h5>마쓰에성</h5><p>일본의 옛날 성과 호수를 구경해요.</p></div></div>
+    </article>
+  </div>
+  <h4 class="block-title">🍜 돗토리와 마쓰에에서 먹어볼 음식</h4>
+  <div class="foods">
+    <article class="food">
+      <figure><img class="" src="./assets/images/77.jpg" srcset="./assets/images/77-s.jpg 420w, ./assets/images/77.jpg 1000w" sizes="(max-width:640px) 45vw, 240px" width="1000" height="666" alt="규코쓰 라멘 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>규코쓰 라멘</h5><p>소뼈로 우려낸 라멘</p></div>
+    </article>
+    <article class="food">
+      <figure><img class="" src="./assets/images/78.jpg" srcset="./assets/images/78-s.jpg 420w, ./assets/images/78.jpg 800w" sizes="(max-width:640px) 45vw, 240px" width="800" height="549" alt="마쓰바게 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>마쓰바게</h5><p>겨울철 유명한 대게</p></div>
+    </article>
+    <article class="food">
+      <figure><img class="" src="./assets/images/79.jpg" srcset="./assets/images/79-s.jpg 420w, ./assets/images/79.jpg 1000w" sizes="(max-width:640px) 45vw, 240px" width="1000" height="610" alt="이즈모 소바 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>이즈모 소바</h5><p>향이 진한 메밀국수</p></div>
+    </article>
+    <article class="food">
+      <figure><img class="" src="./assets/images/80.jpg" srcset="./assets/images/80-s.jpg 420w, ./assets/images/80.jpg 880w" sizes="(max-width:640px) 45vw, 240px" width="880" height="660" alt="돗토리 배 디저트 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>돗토리 배 디저트</h5><p>달콤하고 아삭한 배</p></div>
+    </article>
+  </div>
+  <div class="twocol">
+    <div class="rec"><h5>이런 친구에게 추천!</h5><p>모래언덕에서 신나게 뛰어놀고, 만화 캐릭터를 찾아다니는 걸 좋아하는 어린이!</p></div>
+    <div class="note"><h5>부모님 참고 메모</h5><p>추천 일정은 요나고 3박 + 돗토리 1박 + 마쓰에 1박이에요. 돗토리 사구는 돗토리역에서 버스로 약 20분, 코난 마을은 JR 유라역, 요괴 거리는 사카이미나토역에서 걸어서 갈 수 있어요. 다만 도시 사이가 멀어 기차 이동 시간이 길고, 숙소를 한 곳에만 잡으면 오가는 시간이 늘어나요.</p></div>
+  </div>
+</section>
+
+<section class="region" id="hiroshima" style="--c:#e11d48" aria-labelledby="h-hiroshima">
+  <div class="region-head">
+    <span class="num" aria-hidden="true">⑦</span>
+    <div><h2 id="h-hiroshima">🦌 히로시마 + 미야지마</h2>
+      <p class="tagline">사슴과 바다 위의 신사</p></div>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Itsukushima+Shrine+Miyajima+Japan" target="_blank" rel="noopener">📍 지도에서 보기</a>
+  </div>
+  <h3 class="headline">🦌 사슴과 바다 위의 신비한 문을 찾아서!</h3>
+  <div class="intro">
+    <h4>여기는 어떤 곳일까?</h4>
+    <p>바다 위에 커다란 빨간 문이 떠 있는 것처럼 보이는 섬이 있어요. 섬에는 사슴들도 자유롭게 돌아다녀요. 배를 타고 섬에 가서 사슴도 만나고 커다란 도리이도 구경해요.</p>
+  </div>
+  <div class="gallery">
+    <figure><img class="" src="./assets/images/81.jpg" srcset="./assets/images/81-s.jpg 420w, ./assets/images/81.jpg 1000w" sizes="(max-width:640px) 31vw, 300px" width="1000" height="668" alt="바다 위에 서 있는 미야지마의 빨간 문" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+    <figure><img class="" src="./assets/images/82.jpg" srcset="./assets/images/82-s.jpg 420w, ./assets/images/82.jpg 1000w" sizes="(max-width:640px) 31vw, 300px" width="1000" height="708" alt="빨간 문 앞에 서 있는 사슴" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+    <figure><img class="" src="./assets/images/83.jpg" srcset="./assets/images/83-s.jpg 420w, ./assets/images/83.jpg 800w" sizes="(max-width:640px) 31vw, 300px" width="800" height="533" alt="숲 위로 지나가는 미야지마 로프웨이" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+  </div>
+  <h4 class="block-title">가서 할 수 있는 재미있는 것</h4>
+  <div class="acts">
+    <article class="act">
+      <figure><img class="" src="./assets/images/84.jpg" srcset="./assets/images/84-s.jpg 420w, ./assets/images/84.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="667" alt="히로시마 + 미야지마 체험 1: 미야지마 사슴" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">1</span>
+        <div><h5>미야지마 사슴</h5><p>섬 곳곳을 돌아다니는 사슴들을 만나요.</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/85.jpg" srcset="./assets/images/85-s.jpg 420w, ./assets/images/85.jpg 750w" sizes="(max-width:640px) 45vw, 320px" width="750" height="750" alt="히로시마 + 미야지마 체험 2: 바다 위의 빨간 문" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">2</span>
+        <div><h5>바다 위의 빨간 문</h5><p>바닷물 위에 서 있는 신기한 신사를 구경해요.</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/86.jpg" srcset="./assets/images/86-s.jpg 420w, ./assets/images/86.jpg 380w" sizes="(max-width:640px) 45vw, 320px" width="380" height="380" alt="히로시마 + 미야지마 체험 3: 미야지마 로프웨이" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">3</span>
+        <div><h5>미야지마 로프웨이</h5><p>케이블카를 타고 높은 산으로 올라가요.</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/87.jpg" srcset="./assets/images/87-s.jpg 420w, ./assets/images/87.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="667" alt="히로시마 + 미야지마 체험 4: 마쓰다 자동차 박물관" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">4</span>
+        <div><h5>마쓰다 자동차 박물관</h5><p>자동차가 만들어지는 과정과 다양한 자동차를 구경해요. 사전 예약이 필요할 수 있어요.</p></div></div>
+    </article>
+  </div>
+  <h4 class="block-title">🍴 히로시마에서 먹어볼 음식</h4>
+  <div class="foods twoup">
+    <article class="food">
+      <figure><img class="" src="./assets/images/88.jpg" srcset="./assets/images/88-s.jpg 420w, ./assets/images/88.jpg 960w" sizes="(max-width:640px) 45vw, 240px" width="960" height="640" alt="히로시마 오코노미야키 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>히로시마 오코노미야키</h5><p>면과 양배추가 들어간 부침 요리</p></div>
+    </article>
+    <article class="food">
+      <figure><img class="" src="./assets/images/89.jpg" srcset="./assets/images/89-s.jpg 420w, ./assets/images/89.jpg 640w" sizes="(max-width:640px) 45vw, 240px" width="640" height="640" alt="모미지 만주 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>모미지 만주</h5><p>단풍잎 모양의 달콤한 빵</p></div>
+    </article>
+  </div>
+  <div class="twocol">
+    <div class="rec"><h5>이런 친구에게 추천!</h5><p>사슴과 동물을 좋아하고, 배를 타고 섬에 가보고 싶은 어린이!</p></div>
+    <div class="note"><h5>부모님 참고 메모</h5><p>추천 일정은 히로시마 3박 + 미야지마 1박 + 히로시마 1박이에요. 히로시마 시내는 노면전차, 미야지마는 JR 열차와 페리로 1시간 안에 갈 수 있어 렌터카 없이 가장 다니기 편한 곳이에요. 마쓰다 박물관은 미리 예약해야 할 수 있어요.</p></div>
   </div>
 </section>
 
 <section class="vote" id="vote" aria-labelledby="h-vote">
   <h2 id="h-vote">🏆 우리 가족 여행지 투표!</h2>
-  <p class="vlead">이제 네 곳을 모두 구경했어요. 어디가 가장 마음에 들었나요?<br>아이들이 직접 골라보세요!</p>
+  <p class="vlead">이제 일곱 곳을 모두 구경했어요. 어디가 가장 마음에 들었나요?<br>아이들이 직접 골라보세요! 두세 곳을 골라도 괜찮아요.</p>
   <div class="vstep">
-    <h3><span class="n" aria-hidden="true">1</span> 내가 가장 가고 싶은 여행지는?</h3>
-    <div class="opts" role="radiogroup" aria-label="가장 가고 싶은 여행지">
-      <label class="opt"><input type="radio" name="place" value="nagoya"><span class="box"><img class="" src="./assets/images/04.jpg" srcset="./assets/images/04-s.jpg 420w, ./assets/images/04.jpg 1000w" sizes="45vw, 320px" width="1000" height="667" alt="나고야 + 시라카와고 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">❄️ 나고야 + 시라카와고<small>눈 마을과 레고랜드</small></span></span></label>
-      <label class="opt"><input type="radio" name="place" value="shizuoka"><span class="box"><img class="" src="./assets/images/50.jpg" srcset="./assets/images/50-s.jpg 420w, ./assets/images/50.jpg 1000w" sizes="45vw, 320px" width="1000" height="750" alt="시즈오카 + 후지노미야 + 후지산 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🗻 시즈오카 + 후지노미야 + 후지산<small>후지산과 신비로운 폭포</small></span></span></label>
-      <label class="opt"><input type="radio" name="place" value="hakodate"><span class="box"><img class="" src="./assets/images/26.jpg" srcset="./assets/images/26-s.jpg 420w, ./assets/images/26.jpg 1000w" sizes="45vw, 320px" width="1000" height="668" alt="하코다테 + 아오모리 근교 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🐒 하코다테<small>눈과 온천 원숭이</small></span></span></label>
-      <label class="opt"><input type="radio" name="place" value="kitakyushu"><span class="box"><img class="" src="./assets/images/38.jpg" srcset="./assets/images/38-s.jpg 420w, ./assets/images/38.jpg 1000w" sizes="45vw, 320px" width="1000" height="667" alt="기타큐슈 + 시모노세키 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🐧 기타큐슈<small>배와 펭귄 수족관</small></span></span></label>
+    <h3><span class="n" aria-hidden="true">1</span> 내가 가고 싶은 여행지는?<span class="cnt" id="cnt">0곳 선택</span></h3>
+    <div class="opts" role="group" aria-label="가고 싶은 여행지">
+      <label class="opt"><input type="checkbox" name="place" value="nagoya"><span class="box"><img class="" src="./assets/images/04.jpg" srcset="./assets/images/04-s.jpg 420w, ./assets/images/04.jpg 1000w" sizes="45vw, 320px" width="1000" height="667" alt="나고야 + 시라카와고 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">❄️ 나고야 + 시라카와고<small>눈 마을과 레고랜드</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="place" value="shizuoka"><span class="box"><img class="" src="./assets/images/50.jpg" srcset="./assets/images/50-s.jpg 420w, ./assets/images/50.jpg 1000w" sizes="45vw, 320px" width="1000" height="750" alt="시즈오카 + 후지노미야 + 후지산 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🗻 시즈오카 + 후지노미야 + 후지산<small>후지산과 신비로운 폭포</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="place" value="hakodate"><span class="box"><img class="" src="./assets/images/26.jpg" srcset="./assets/images/26-s.jpg 420w, ./assets/images/26.jpg 1000w" sizes="45vw, 320px" width="1000" height="668" alt="하코다테 + 아오모리 근교 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🐒 하코다테<small>눈과 온천 원숭이</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="place" value="kitakyushu"><span class="box"><img class="" src="./assets/images/38.jpg" srcset="./assets/images/38-s.jpg 420w, ./assets/images/38.jpg 1000w" sizes="45vw, 320px" width="1000" height="667" alt="기타큐슈 + 시모노세키 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🐧 기타큐슈<small>배와 펭귄 수족관</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="place" value="beppu"><span class="box"><img class="" src="./assets/images/61.jpg" srcset="./assets/images/61-s.jpg 420w, ./assets/images/61.jpg 1000w" sizes="45vw, 320px" width="1000" height="676" alt="벳푸 + 유후인 + 아프리칸 사파리 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🦁 벳푸 + 유후인<small>동물과 온천</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="place" value="tottori"><span class="box"><img class="" src="./assets/images/70.jpg" srcset="./assets/images/70-s.jpg 420w, ./assets/images/70.jpg 960w" sizes="45vw, 320px" width="960" height="960" alt="돗토리 + 요나고 + 마쓰에 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🏜️ 돗토리 + 요나고 + 마쓰에<small>모래언덕과 코난</small></span></span></label>
+      <label class="opt"><input type="checkbox" name="place" value="hiroshima"><span class="box"><img class="" src="./assets/images/81.jpg" srcset="./assets/images/81-s.jpg 420w, ./assets/images/81.jpg 1000w" sizes="45vw, 320px" width="1000" height="668" alt="히로시마 + 미야지마 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🦌 히로시마 + 미야지마<small>사슴과 바다 위 신사</small></span></span></label>
     </div>
   </div>
   <div class="vstep">
@@ -542,7 +742,7 @@ footer a{color:#475467}
     <p class="preason" id="preason">마음에 드는 이유도 함께 골라보세요.</p>
   </div>
   <button class="done" id="done" type="button" disabled>우리 가족 선택 완료!</button>
-  <p class="hint" id="hint">여행지와 이유를 고르면 버튼이 켜져요.</p>
+  <p class="hint" id="hint">여행지를 한 곳 이상 고르면 버튼이 켜져요.</p>
   <div class="result" id="result" role="status" aria-live="polite">
     <p class="emoji" id="rEmoji">🎉</p>
     <p class="r1">우리 가족의 선택</p>
@@ -555,14 +755,17 @@ footer a{color:#475467}
 
 <section class="parents" id="parents" aria-labelledby="h-parents">
   <h2 id="h-parents">🧭 부모님을 위한 한눈에 비교</h2>
-  <p class="sub">설날 연휴에 4~6세 아이와 함께 간다면 — 무엇을 보고, 무엇을 타고, 이동은 얼마나 걸리는지 정리했어요.</p>
+  <p class="sub">설날 연휴에 4~6세 아이와 함께, <strong>렌터카 없이</strong> 대중교통과 일일투어만으로 간다면 — 무엇을 보고, 아이가 좋아할 것과 이동할 때 미리 알아둘 점을 정리했어요.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>지역</th><th>한 줄 특징</th><th>아이들이 좋아할 것</th><th>이동 팁</th></tr></thead>
+    <thead><tr><th>지역</th><th>한 줄 특징</th><th>아이들이 좋아할 것</th><th>렌터카 없이</th><th>어른이 미리 알아둘 점</th></tr></thead>
     <tbody>
-      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">①</td><td class="cname">❄️ 나고야 + 시라카와고</td><td data-l="한 줄 특징" class="t1">눈 마을 + 도시형 체험</td><td data-l="아이들이 좋아할 것">눈사람, 레고랜드, 기차(철도박물관), 수족관</td><td data-l="이동 팁" class="t1">시라카와고까지 차량 약 2시간 30분 — 하루를 비워 두는 편이 좋아요.</td></tr>
-      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">②</td><td class="cname">🗻 시즈오카 + 후지노미야 + 후지산</td><td data-l="한 줄 특징" class="t1">후지산 절경 + 폭포·신사·사파리</td><td data-l="아이들이 좋아할 것">시라이토 폭포, 혼구 센겐타이샤, 후지 사파리파크, 다누키호수</td><td data-l="이동 팁" class="t1">3일차 후지노미야(폭포·세계유산센터), 4일차 사파리·다누키호수로 나누면 이동이 편해요. 2월에는 5합목 등산로·고지대 도로가 통제될 수 있어요.</td></tr>
-      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">③</td><td class="cname">🐒 하코다테 + 아오모리 근교</td><td data-l="한 줄 특징" class="t1">눈 + 야경 + 해산물 + 원숭이 온천</td><td data-l="아이들이 좋아할 것">온천 원숭이, 오징어 낚시, 별 모양 성, 네부타 박물관</td><td data-l="이동 팁" class="t1">아오모리까지 신칸센을 넣으면 이동일이 하루 추가돼요. 5~6일이면 하코다테·오누마 중심 + 아오모리 선택(노보리베츠 제외).</td></tr>
-      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">④</td><td class="cname">🐧 기타큐슈 + 시모노세키</td><td data-l="한 줄 특징" class="t1">배·수족관·항구 산책</td><td data-l="아이들이 좋아할 것">5분 배 타기, 펭귄 수족관, 시장 초밥</td><td data-l="이동 팁" class="t1">가라토시장↔모지코는 약 5분 페리, 쓰노시마는 자동차 이동을 추천해요.</td></tr>
+      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">①</td><td class="cname">❄️ 나고야 + 시라카와고</td><td data-l="한 줄 특징" class="t1">눈 마을 + 도시형 체험</td><td data-l="아이들이 좋아할 것">눈사람, 레고랜드, 기차(철도박물관), 수족관</td><td data-l="렌터카 없이"><span class="pill p2">좋음</span></td><td data-l="어른이 미리 알아둘 점" class="t1">시라카와고는 나고야 출발 버스투어(왕복 일일투어) 추천 — 편도 약 3시간.</td></tr>
+      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">②</td><td class="cname">🗻 시즈오카 + 후지노미야 + 후지산</td><td data-l="한 줄 특징" class="t1">후지산 절경 + 폭포·신사·사파리</td><td data-l="아이들이 좋아할 것">시라이토 폭포, 혼구 센겐타이샤, 후지 사파리파크, 다누키호수</td><td data-l="렌터카 없이"><span class="pill p1">보통</span></td><td data-l="어른이 미리 알아둘 점" class="t1">외곽 관광지 버스가 2시간 간격인 시간대가 있어요. 2월에는 5합목 등산로·고지대 도로가 통제될 수 있어요.</td></tr>
+      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">③</td><td class="cname">🐒 하코다테 + 아오모리 근교</td><td data-l="한 줄 특징" class="t1">눈 + 야경 + 해산물 + 원숭이 온천</td><td data-l="아이들이 좋아할 것">온천 원숭이, 오징어 낚시, 별 모양 성, 네부타 박물관</td><td data-l="렌터카 없이"><span class="pill p2">좋음</span></td><td data-l="어른이 미리 알아둘 점" class="t1">눈길과 추위 대비(방한·미끄럼 방지 신발). 아오모리까지 넣으면 이동일이 하루 늘어나 선택으로 두는 편이 좋아요.</td></tr>
+      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">④</td><td class="cname">🐧 기타큐슈 + 시모노세키</td><td data-l="한 줄 특징" class="t1">배·수족관·항구 산책</td><td data-l="아이들이 좋아할 것">5분 배 타기, 펭귄 수족관, 시장 초밥</td><td data-l="렌터카 없이"><span class="pill p3">매우 좋음</span></td><td data-l="어른이 미리 알아둘 점" class="t1">페리 운항 시간과 가라토시장 영업일 확인. 쓰노시마대교는 대중교통으로 어려워 제외.</td></tr>
+      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">⑤</td><td class="cname">🦁 벳푸 + 유후인 + 아프리칸 사파리</td><td data-l="한 줄 특징" class="t1">동물 사파리 + 온천 + 동화 마을</td><td data-l="아이들이 좋아할 것">사파리 먹이 주기, 지옥온천, 돌고래 수족관, 유후인 거리</td><td data-l="렌터카 없이"><span class="pill p2">좋음</span></td><td data-l="어른이 미리 알아둘 점" class="t1">유후인행 버스 시간표 확인. 아프리칸 사파리는 벳푸역에서 버스로 약 50분.</td></tr>
+      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">⑥</td><td class="cname">🏜️ 돗토리 + 요나고 + 마쓰에</td><td data-l="한 줄 특징" class="t1">모래언덕 + 코난 + 요괴</td><td data-l="아이들이 좋아할 것">사구 낙타, 요괴 거리, 코난 마을, 마쓰에성</td><td data-l="렌터카 없이"><span class="pill p1">보통</span></td><td data-l="어른이 미리 알아둘 점" class="t1">지역 간 이동시간이 길어 숙소를 나눠 잡기(요나고 3박 + 돗토리 1박 + 마쓰에 1박).</td></tr>
+      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">⑦</td><td class="cname">🦌 히로시마 + 미야지마</td><td data-l="한 줄 특징" class="t1">사슴 + 바다 위 신사 + 섬</td><td data-l="아이들이 좋아할 것">섬 사슴, 이쓰쿠시마 신사, 로프웨이, 마쓰다 박물관</td><td data-l="렌터카 없이"><span class="pill p3">매우 좋음</span></td><td data-l="어른이 미리 알아둘 점" class="t1">미야지마는 JR + 페리로 약 1시간. 마쓰다 박물관은 사전 예약.</td></tr>
     </tbody>
   </table></div>
   <h3 style="margin-top:26px;font-size:17px">🔗 공식 관광 안내 링크</h3>
@@ -571,16 +774,23 @@ footer a{color:#475467}
     <a class="linkcard" href="https://www.visit-shizuoka.com/en/" target="_blank" rel="noopener"><span class="lt">시즈오카 공식 관광 안내 ↗</span><span class="ld">후지산과 시즈오카 지역 관광 정보 (영문 공식 사이트)</span><span class="lu">www.visit-shizuoka.com</span></a>
     <a class="linkcard" href="https://www.hakodate.travel/en/more-about-hakodate/children/" target="_blank" rel="noopener"><span class="lt">하코다테 어린이 추천 관광지 ↗</span><span class="ld">하코다테 공식 관광 사이트의 아이 동반 추천 코스</span><span class="lu">www.hakodate.travel</span></a>
     <a class="linkcard" href="https://kitakyushucity.guide/en/" target="_blank" rel="noopener"><span class="lt">기타큐슈 공식 관광 안내 ↗</span><span class="ld">모지코 레트로·가라토시장 등 기타큐슈 공식 관광 안내</span><span class="lu">kitakyushucity.guide</span></a>
+    <a class="linkcard" href="https://www.visit-oita.jp/" target="_blank" rel="noopener"><span class="lt">벳푸·유후인 관광 안내 ↗</span><span class="ld">벳푸 지옥온천·유후인·아프리칸 사파리 등 오이타현 관광 정보</span><span class="lu">www.visit-oita.jp</span></a>
+    <a class="linkcard" href="https://www.torican.jp/" target="_blank" rel="noopener"><span class="lt">돗토리 사구·관광 안내 ↗</span><span class="ld">돗토리 사구·요괴 로드·코난 마을 등 돗토리시 공식 관광 안내</span><span class="lu">www.torican.jp</span></a>
+    <a class="linkcard" href="https://visithiroshima.net/" target="_blank" rel="noopener"><span class="lt">히로시마·미야지마 관광 안내 ↗</span><span class="ld">미야지마·이쓰쿠시마 신사·히로시마 시내 공식 관광 안내</span><span class="lu">visithiroshima.net</span></a>
   </div>
   <div class="where">
     <h3>📍 여행지 위치 한눈에</h3>
-    <p class="s">지도를 누르면 해당 지역이 열려요. 나고야·시즈오카·기타큐슈는 서로 남쪽으로 이어지고, 하코다테는 북쪽으로 멀리 떨어져 있어요.</p>
+    <p class="s">지도를 누르면 해당 지역이 열려요. 나고야·시즈오카·기타큐슈·벳푸·돗토리·히로시마는 일본을 따라 남서로 이어지고, 하코다테는 북쪽으로 멀리 떨어져 있어요.</p>
     <div class="locs">
       <div class="loc"><div class="ln">❄️ 나고야</div><div class="lc">35.1815, 136.9066</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Nagoya+Station+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
       <div class="loc"><div class="ln">❄️ 시라카와고</div><div class="lc">36.2578, 136.9063</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Shirakawa-go+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
       <div class="loc"><div class="ln">🗻 시즈오카·후지노미야</div><div class="lc">35.2221, 138.6215</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Fujinomiya+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
       <div class="loc"><div class="ln">🐒 하코다테</div><div class="lc">41.7687, 140.7288</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Hakodate+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
       <div class="loc"><div class="ln">🐧 기타큐슈·시모노세키</div><div class="lc">33.9578, 130.9415</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Shimonoseki+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
+      <div class="loc"><div class="ln">🦁 벳푸·유후인</div><div class="lc">33.2794, 131.5000</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Beppu+Onsen+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
+      <div class="loc"><div class="ln">🏜️ 돗토리 사구</div><div class="lc">35.5396, 134.2280</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Tottori+Sand+Dunes+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
+      <div class="loc"><div class="ln">🏜️ 요나고·마쓰에</div><div class="lc">35.4723, 133.0505</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Matsue+Castle+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
+      <div class="loc"><div class="ln">🦌 히로시마·미야지마</div><div class="lc">34.2959, 132.3198</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Itsukushima+Shrine+Miyajima+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
     </div>
   </div>
   <div class="tipcard">
@@ -593,46 +803,48 @@ footer a{color:#475467}
 </div>
 </main>
 <footer><div class="wrap">
-  <p>🇯🇵 우리 가족의 일본 여행 선택 페이지 · 2026년 11월 30일 제작</p>
-  <p>여행지 설명과 사진은 가족이 나눈 ChatGPT 대화의 마지막 비교 정리에서 가져왔고, 사진은 그 대화에 쓰인 웹 검색 결과 이미지를 내려받아 저장했어요.</p>
+  <p>🇯🇵 우리 가족의 일본 여행 선택 페이지 · 2026년 11월 30일 제작 (7곳 확장)</p>
+  <p>여행지 설명과 사진은 가족이 나눈 ChatGPT 대화(<a href="https://chatgpt.com/share/6b0d508a-2f38-83ec-96cf-353b8f663c68" target="_blank" rel="noopener">공유 링크</a>)의 마지막 정리에서 가져왔고, 사진은 그 대화에 쓰인 웹 검색 결과 이미지를 내려받아 저장했어요.</p>
 </div></footer>
 
 <script>
 (function(){
-  var KEY='japan-family-trip-choice-v1';
-  var PLACES={
-    nagoya:{emoji:'\u2744\uFE0F',label:'\uB098\uACE0\uC57C + \uC2DC\uB77C\uCE74\uC640\uACE0',full:'\u2744\uFE0F \uB098\uACE0\uC57C + \uC2DC\uB77C\uCE74\uC640\uACE0'},
-    shizuoka:{emoji:'\uD83D\uDDFB',label:'\uC2DC\uC988\uC624\uCE74',full:'\uD83D\uDDFB \uC2DC\uC988\uC624\uCE74 + \uD6C4\uC9C0\uB178\uBBF8\uC57C + \uD6C4\uC9C0\uC0B0'},
-    hakodate:{emoji:'\uD83D\uDC12',label:'\uD558\uCF54\uB2E4\uD14C',full:'\uD83D\uDC12 \uD558\uCF54\uB2E4\uD14C + \uC544\uC624\uBAA8\uB9AC \uADFC\uAD50'},
-    kitakyushu:{emoji:'\uD83D\uDC27',label:'\uAE30\uD0C0\uD050\uC288',full:'\uD83D\uDC27 \uAE30\uD0C0\uD050\uC288 + \uC2DC\uBAA8\uB178\uC138\uD0A4'}
-  };
-  var REASONS={snow:'\uB208 \uAD6C\uACBD\uACFC \uC7AC\uBBF8\uC788\uB294 \uCCB4\uD5D8',animal:'\uB3D9\uBB3C\uACFC \uC790\uC5F0',food:'\uB9DB\uC788\uB294 \uC74C\uC2DD',ride:'\uAE30\uCC28, \uBC30, \uB180\uC774\uAE30\uAD6C'};
+  var KEY='japan-family-trip-choice-v2';
+  var PLACES={"nagoya": {"emoji": "❄️", "label": "나고야 + 시라카와고", "full": "❄️ 나고야 + 시라카와고"}, "shizuoka": {"emoji": "🗻", "label": "시즈오카 + 후지노미야 + 후지산", "full": "🗻 시즈오카 + 후지노미야 + 후지산"}, "hakodate": {"emoji": "🐒", "label": "하코다테", "full": "🐒 하코다테 + 아오모리 근교"}, "kitakyushu": {"emoji": "🐧", "label": "기타큐슈", "full": "🐧 기타큐슈 + 시모노세키"}, "beppu": {"emoji": "🦁", "label": "벳푸 + 유후인", "full": "🦁 벳푸 + 유후인 + 아프리칸 사파리"}, "tottori": {"emoji": "🏜️", "label": "돗토리 + 요나고 + 마쓰에", "full": "🏜️ 돗토리 + 요나고 + 마쓰에"}, "hiroshima": {"emoji": "🦌", "label": "히로시마 + 미야지마", "full": "🦌 히로시마 + 미야지마"}};
+  var REASONS={"snow": "눈 구경과 재미있는 체험!", "animal": "동물과 자연이 좋아요!", "food": "맛있는 음식을 많이 먹고 싶어요!", "ride": "기차, 배, 놀이기구가 좋아요!"};
   var pname=document.getElementById('pname'), preason=document.getElementById('preason');
   var done=document.getElementById('done'), hint=document.getElementById('hint');
+  var cnt=document.getElementById('cnt');
   var result=document.getElementById('result'), rName=document.getElementById('rName');
   var rReason=document.getElementById('rReason'), rEmoji=document.getElementById('rEmoji');
   var rDate=document.getElementById('rDate'), reset=document.getElementById('reset');
+  var SEL='input[name="place"]';
+  function selected(){
+    return Array.prototype.map.call(document.querySelectorAll(SEL+':checked'), function(e){return e.value;});
+  }
   function pick(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null;}
+  function names(list){return list.filter(function(v){return PLACES[v];}).map(function(v){return PLACES[v].full;});}
   function refresh(){
-    var p=pick('place'), r=pick('reason');
-    pname.textContent = p ? PLACES[p].full : '\uC544\uC9C1 \uACE0\uB974\uC9C0 \uC54A\uC558\uC5B4\uC694';
-    preason.textContent = r ? '\uC120\uD0DD \uC774\uC720: '+REASONS[r] : '\uB9C8\uC74C\uC5D0 \uB4DC\uB294 \uC774\uC720\uB3C4 \uD568\uAED8 \uACE8\uB77C\uBCF4\uC138\uC694.';
-    var ok = !!(p && r);
-    done.disabled = !ok;
-    hint.textContent = ok ? '\uC774\uC81C \uB2E4 \uACE8\uB790\uC5B4\uC694! \uBC84\uD2BC\uC744 \uB20C\uB7EC\uBCF4\uC138\uC694.' : '\uC5EC\uD589\uC9C0\uC640 \uC774\uC720\uB97C \uACE0\uB974\uBA74 \uBC84\uD2BC\uC774 \uCF1C\uC838\uC694.';
+    var sel=selected(), r=pick('reason'), list=names(sel);
+    cnt.textContent = sel.length+'곳 선택';
+    pname.textContent = list.length ? list.join(' · ') : '아직 고르지 않았어요';
+    preason.textContent = r ? '선택 이유: '+REASONS[r] : '마음에 드는 이유도 함께 골라보세요.';
+    done.disabled = sel.length===0;
+    hint.textContent = sel.length ? '이제 버튼을 눌러 우리 가족 선택을 기록해요.' : '여행지를 한 곳 이상 고르면 버튼이 켜져요.';
   }
   function show(saved){
-    if(!saved || !saved.place || !PLACES[saved.place]) return;
-    var p=PLACES[saved.place];
-    rEmoji.textContent=p.emoji;
-    rName.textContent=p.full;
-    rReason.textContent='\uC120\uD0DD \uC774\uC720: '+(REASONS[saved.reason]||'-');
+    if(!saved) return;
+    var list=names(saved.places||[]);
+    if(!list.length) return;
+    rEmoji.textContent = list.length===1 ? PLACES[saved.places[0]].emoji : '🎉';
+    rName.textContent = list.join(' · ');
+    rReason.textContent = saved.reason ? '선택 이유: '+(REASONS[saved.reason]||'-') : list.length+'곳을 골랐어요!';
     var d=saved.at?new Date(saved.at):null;
-    rDate.textContent = d ? ('\uAE30\uB85D\uD55C \uB0A0: '+d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.') : '';
+    rDate.textContent = d ? ('기록한 날: '+d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.') : '';
     result.classList.add('show');
   }
   function save(){
-    var s={place:pick('place'),reason:pick('reason'),at:Date.now()};
+    var s={places:selected(),reason:pick('reason'),at:Date.now()};
     try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
     show(s);
     result.scrollIntoView({behavior:'smooth',block:'center'});
@@ -642,25 +854,28 @@ footer a{color:#475467}
       var raw=localStorage.getItem(KEY);
       if(!raw) return;
       var s=JSON.parse(raw);
-      if(!s||!s.place) return;
-      var pr=document.querySelector('input[name="place"][value="'+s.place+'"]');
-      if(pr) pr.checked=true;
-      var rr=document.querySelector('input[name="reason"][value="'+s.reason+'"]');
-      if(rr) rr.checked=true;
+      if(!s||!s.places||!s.places.length) return;
+      s.places.forEach(function(v){
+        var el=document.querySelector(SEL+'[value="'+v+'"]');
+        if(el) el.checked=true;
+      });
+      if(s.reason){
+        var rr=document.querySelector('input[name="reason"][value="'+s.reason+'"]');
+        if(rr) rr.checked=true;
+      }
       refresh(); show(s);
     }catch(e){}
   }
-  document.querySelectorAll('input[name="place"],input[name="reason"]').forEach(function(el){
+  document.querySelectorAll(SEL+',input[name="reason"]').forEach(function(el){
     el.addEventListener('change',function(){refresh();});
   });
   done.addEventListener('click',save);
   reset.addEventListener('click',function(){
     try{localStorage.removeItem(KEY);}catch(e){}
-    document.querySelectorAll('input[name="place"],input[name="reason"]').forEach(function(el){el.checked=false;});
+    document.querySelectorAll(SEL+',input[name="reason"]').forEach(function(el){el.checked=false;});
     result.classList.remove('show'); refresh();
   });
   refresh(); restore();
-  // smooth anchor scrolling has CSS scroll-margin; nothing else needed
 })();
 </script>
 </body>

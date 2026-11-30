@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """Builds index.html for the Japanese city comparison page from the data below."""
 import html
+import json
 import os
 from PIL import Image
 
@@ -23,7 +24,7 @@ REGIONS = [
         foods=[("11", "히츠마부시", "맛있는 장어 덮밥"), ("12", "미소카츠", "진한 된장 소스 돈가스"),
                ("13", "테바사키", "바삭하고 맛있는 닭날개"), ("14", "기시멘", "넓적하고 쫄깃한 국수")],
         recommend="눈사람을 만들고 싶고, 레고와 기차, 놀이기구도 좋아하는 어린이!",
-        note="시라카와고는 나고야에서 차량으로 약 2시간 30분 거리라 이동시간이 필요해요.",
+        note="렌터카 없이 여행하는 일정이에요. 시라카와고는 나고야에서 직행 고속버스나 일일 버스투어로 다녀오는 편이 편해요(편도 약 3시간). 레고랜드·철도박물관·수족관은 전철과 버스로 갈 수 있어요.",
         vote_label="나고야 + 시라카와고", vote_sub="눈 마을과 레고랜드",
         vote_img="04", map_q="Nagoya+Station+Japan", color="#3b82f6", color2="#1d4ed8",
     ),
@@ -84,9 +85,65 @@ REGIONS = [
         foods=[("46", "야키카레", "치즈와 계란을 올려 구운 카레"), ("47", "복어 요리", "시모노세키의 유명한 음식"),
                ("48", "가와라소바", "뜨거운 기와 위에 올린 메밀국수"), ("49", "모둠 초밥", "신선한 생선으로 만든 초밥")],
         recommend="배 타는 것을 좋아하고, 수족관과 펭귄을 보고 싶고, 맛있는 초밥도 먹고 싶은 어린이!",
-        note="가라토시장과 모지코 사이에는 약 5분짜리 페리가 있어요. 쓰노시마는 자동차 이동을 추천해요.",
+        note="가라토시장과 모지코 사이에는 약 5분짜리 페리가 있어요. 모지코 레트로·가라토시장·가이쿄칸 수족관·고쿠라성은 JR과 시내버스로 모두 갈 수 있지만, 쓰노시마대교는 대중교통만으로 왕복하기 어려워 이번 여행에서는 빼는 편이 좋아요. 페리 운항 시간과 가라토시장 영업일을 미리 확인하세요.",
         vote_label="기타큐슈", vote_sub="배와 펭귄 수족관",
         vote_img="38", map_q="Mojiko+Retro+Kitakyushu+Japan", color="#14b8a6", color2="#0f766e",
+    ),
+    dict(
+        id="beppu", num="⑤", emoji="🦁", name="벳푸 + 유후인 + 아프리칸 사파리",
+        tagline="동물 사파리와 신기한 온천", headline="🦁 동물 사파리와 신기한 온천 여행!",
+        desc="일본에서도 온천으로 아주 유명한 곳이에요. 땅에서 뜨거운 수증기가 올라오고 신기한 색깔의 온천도 있어요. 조금 이동하면 사자와 기린에게 먹이를 주는 사파리도 있고, 동화 같은 마을 유후인도 만날 수 있어요.",
+        gallery=[("60", "김이 올라오는 벳푸 지옥온천의 하늘색 연못"), ("62", "돌고래가 뛰노는 우미타마고 수족관"), ("65", "동화 속 마을 같은 유후인 거리")],
+        acts=[
+            ("61", "규슈 자연동물공원 아프리칸 사파리", "사파리 버스를 타고 사자, 코끼리, 기린에게 먹이를 주는 체험을 해요!"),
+            ("63", "벳푸 지옥온천", "파란색, 빨간색 등 신기한 색깔의 뜨거운 온천을 구경해요."),
+            ("64", "우미타마고 수족관", "돌고래와 바다 동물들을 만나요."),
+            ("65", "유후인 플로럴 빌리지", "동화 속 작은 마을 같은 예쁜 상점들을 구경해요."),
+        ],
+        food_title="🍡 벳푸와 유후인에서 먹어볼 음식",
+        foods=[("66", "토리텐", "바삭한 닭고기 튀김"), ("67", "지고쿠무시", "온천 증기로 쪄낸 음식"),
+               ("68", "당고지루", "넓적한 면 같은 경단이 들어간 국물"), ("69", "유후인 롤케이크", "부드럽고 달콤한 디저트")],
+        recommend="동물에게 먹이를 주고, 신기한 색깔 온천도 구경하고, 맛있는 디저트도 먹고 싶은 어린이!",
+        note="추천 일정은 벳푸 3박 + 유후인 2박이에요. 아프리칸 사파리는 벳푸역에서 버스로 약 50분, 우미타마고 수족관과 지옥온천은 시내버스, 유후인은 벳푸에서 직행버스로 약 50분 걸려요. 렌터카 없이도 다닐 수 있지만 유후인행 버스 시간표를 미리 확인해 두는 게 좋아요.",
+        vote_label="벳푸 + 유후인", vote_sub="동물과 온천",
+        vote_img="61", map_q="Beppu+Onsen+Japan", color="#f97316", color2="#c2410c",
+    ),
+    dict(
+        id="tottori", num="⑥", emoji="🏜️", name="돗토리 + 요나고 + 마쓰에",
+        tagline="모래언덕과 코난, 만화 여행", headline="🏜️ 일본에서 사막을 만나고 요괴를 찾아요!",
+        desc="일본에 사막처럼 넓은 모래언덕이 있다는 사실 알고 있나요? 모래언덕에서 놀고, 만화 속 요괴와 명탐정 코난도 만날 수 있는 곳이에요. 조금 더 가면 호수 위에 떠 있는 마쓰에성도 있어요.",
+        gallery=[("70", "낙타와 함께 걷는 돗토리 사구"), ("71", "길을 따라 서 있는 요괴 동상"), ("72", "눈을 쓰고 있는 마쓰에성")],
+        acts=[
+            ("73", "돗토리 사구", "엄청나게 큰 모래언덕을 걸으며 낙타도 만날 수 있어요. 모래 썰매도 즐길 수 있어요."),
+            ("74", "미즈키 시게루 로드", "일본 만화에 나오는 신기한 요괴 동상들을 찾아봐요!"),
+            ("75", "코난 마을", "명탐정 코난의 작가가 태어난 마을이에요. 코난 캐릭터와 기념사진을 찍어요."),
+            ("76", "마쓰에성", "일본의 옛날 성과 호수를 구경해요."),
+        ],
+        food_title="🍜 돗토리와 마쓰에에서 먹어볼 음식",
+        foods=[("77", "규코쓰 라멘", "소뼈로 우려낸 라멘"), ("78", "마쓰바게", "겨울철 유명한 대게"),
+               ("79", "이즈모 소바", "향이 진한 메밀국수"), ("80", "돗토리 배 디저트", "달콤하고 아삭한 배")],
+        recommend="모래언덕에서 신나게 뛰어놀고, 만화 캐릭터를 찾아다니는 걸 좋아하는 어린이!",
+        note="추천 일정은 요나고 3박 + 돗토리 1박 + 마쓰에 1박이에요. 돗토리 사구는 돗토리역에서 버스로 약 20분, 코난 마을은 JR 유라역, 요괴 거리는 사카이미나토역에서 걸어서 갈 수 있어요. 다만 도시 사이가 멀어 기차 이동 시간이 길고, 숙소를 한 곳에만 잡으면 오가는 시간이 늘어나요.",
+        vote_label="돗토리 + 요나고 + 마쓰에", vote_sub="모래언덕과 코난",
+        vote_img="70", map_q="Tottori+Sand+Dunes+Japan", color="#ca8a04", color2="#854d0e",
+    ),
+    dict(
+        id="hiroshima", num="⑦", emoji="🦌", name="히로시마 + 미야지마",
+        tagline="사슴과 바다 위의 신사", headline="🦌 사슴과 바다 위의 신비한 문을 찾아서!",
+        desc="바다 위에 커다란 빨간 문이 떠 있는 것처럼 보이는 섬이 있어요. 섬에는 사슴들도 자유롭게 돌아다녀요. 배를 타고 섬에 가서 사슴도 만나고 커다란 도리이도 구경해요.",
+        gallery=[("81", "바다 위에 서 있는 미야지마의 빨간 문"), ("82", "빨간 문 앞에 서 있는 사슴"), ("83", "숲 위로 지나가는 미야지마 로프웨이")],
+        acts=[
+            ("84", "미야지마 사슴", "섬 곳곳을 돌아다니는 사슴들을 만나요."),
+            ("85", "바다 위의 빨간 문", "바닷물 위에 서 있는 신기한 신사를 구경해요."),
+            ("86", "미야지마 로프웨이", "케이블카를 타고 높은 산으로 올라가요."),
+            ("87", "마쓰다 자동차 박물관", "자동차가 만들어지는 과정과 다양한 자동차를 구경해요. 사전 예약이 필요할 수 있어요."),
+        ],
+        food_title="🍴 히로시마에서 먹어볼 음식", foods_cols=2,
+        foods=[("88", "히로시마 오코노미야키", "면과 양배추가 들어간 부침 요리"), ("89", "모미지 만주", "단풍잎 모양의 달콤한 빵")],
+        recommend="사슴과 동물을 좋아하고, 배를 타고 섬에 가보고 싶은 어린이!",
+        note="추천 일정은 히로시마 3박 + 미야지마 1박 + 히로시마 1박이에요. 히로시마 시내는 노면전차, 미야지마는 JR 열차와 페리로 1시간 안에 갈 수 있어 렌터카 없이 가장 다니기 편한 곳이에요. 마쓰다 박물관은 미리 예약해야 할 수 있어요.",
+        vote_label="히로시마 + 미야지마", vote_sub="사슴과 바다 위 신사",
+        vote_img="81", map_q="Itsukushima+Shrine+Miyajima+Japan", color="#e11d48", color2="#9f1239",
     ),
 ]
 
@@ -102,21 +159,33 @@ OFFICIAL = [
     ("시즈오카 공식 관광 안내", "https://www.visit-shizuoka.com/en/", "후지산과 시즈오카 지역 관광 정보 (영문 공식 사이트)"),
     ("하코다테 어린이 추천 관광지", "https://www.hakodate.travel/en/more-about-hakodate/children/", "하코다테 공식 관광 사이트의 아이 동반 추천 코스"),
     ("기타큐슈 공식 관광 안내", "https://kitakyushucity.guide/en/", "모지코 레트로·가라토시장 등 기타큐슈 공식 관광 안내"),
+    ("벳푸·유후인 관광 안내", "https://www.visit-oita.jp/", "벳푸 지옥온천·유후인·아프리칸 사파리 등 오이타현 관광 정보"),
+    ("돗토리 사구·관광 안내", "https://www.torican.jp/", "돗토리 사구·요괴 로드·코난 마을 등 돗토리시 공식 관광 안내"),
+    ("히로시마·미야지마 관광 안내", "https://visithiroshima.net/", "미야지마·이쓰쿠시마 신사·히로시마 시내 공식 관광 안내"),
 ]
 
 COMPARE = [
     ("①", "❄️", "나고야 + 시라카와고", "눈 마을 + 도시형 체험",
-     "눈사람, 레고랜드, 기차(철도박물관), 수족관",
-     "시라카와고까지 차량 약 2시간 30분 — 하루를 비워 두는 편이 좋아요."),
+     "눈사람, 레고랜드, 기차(철도박물관), 수족관", "좋음",
+     "시라카와고는 나고야 출발 버스투어(왕복 일일투어) 추천 — 편도 약 3시간."),
     ("②", "🗻", "시즈오카 + 후지노미야 + 후지산", "후지산 절경 + 폭포·신사·사파리",
-     "시라이토 폭포, 혼구 센겐타이샤, 후지 사파리파크, 다누키호수",
-     "3일차 후지노미야(폭포·세계유산센터), 4일차 사파리·다누키호수로 나누면 이동이 편해요. 2월에는 5합목 등산로·고지대 도로가 통제될 수 있어요."),
+     "시라이토 폭포, 혼구 센겐타이샤, 후지 사파리파크, 다누키호수", "보통",
+     "외곽 관광지 버스가 2시간 간격인 시간대가 있어요. 2월에는 5합목 등산로·고지대 도로가 통제될 수 있어요."),
     ("③", "🐒", "하코다테 + 아오모리 근교", "눈 + 야경 + 해산물 + 원숭이 온천",
-     "온천 원숭이, 오징어 낚시, 별 모양 성, 네부타 박물관",
-     "아오모리까지 신칸센을 넣으면 이동일이 하루 추가돼요. 5~6일이면 하코다테·오누마 중심 + 아오모리 선택(노보리베츠 제외)."),
+     "온천 원숭이, 오징어 낚시, 별 모양 성, 네부타 박물관", "좋음",
+     "눈길과 추위 대비(방한·미끄럼 방지 신발). 아오모리까지 넣으면 이동일이 하루 늘어나 선택으로 두는 편이 좋아요."),
     ("④", "🐧", "기타큐슈 + 시모노세키", "배·수족관·항구 산책",
-     "5분 배 타기, 펭귄 수족관, 시장 초밥",
-     "가라토시장↔모지코는 약 5분 페리, 쓰노시마는 자동차 이동을 추천해요."),
+     "5분 배 타기, 펭귄 수족관, 시장 초밥", "매우 좋음",
+     "페리 운항 시간과 가라토시장 영업일 확인. 쓰노시마대교는 대중교통으로 어려워 제외."),
+    ("⑤", "🦁", "벳푸 + 유후인 + 아프리칸 사파리", "동물 사파리 + 온천 + 동화 마을",
+     "사파리 먹이 주기, 지옥온천, 돌고래 수족관, 유후인 거리", "좋음",
+     "유후인행 버스 시간표 확인. 아프리칸 사파리는 벳푸역에서 버스로 약 50분."),
+    ("⑥", "🏜️", "돗토리 + 요나고 + 마쓰에", "모래언덕 + 코난 + 요괴",
+     "사구 낙타, 요괴 거리, 코난 마을, 마쓰에성", "보통",
+     "지역 간 이동시간이 길어 숙소를 나눠 잡기(요나고 3박 + 돗토리 1박 + 마쓰에 1박)."),
+    ("⑦", "🦌", "히로시마 + 미야지마", "사슴 + 바다 위 신사 + 섬",
+     "섬 사슴, 이쓰쿠시마 신사, 로프웨이, 마쓰다 박물관", "매우 좋음",
+     "미야지마는 JR + 페리로 약 1시간. 마쓰다 박물관은 사전 예약."),
 ]
 
 LOCATIONS = [
@@ -125,6 +194,10 @@ LOCATIONS = [
     ("🗻", "시즈오카·후지노미야", "35.2221, 138.6215", "Fujinomiya+Japan"),
     ("🐒", "하코다테", "41.7687, 140.7288", "Hakodate+Japan"),
     ("🐧", "기타큐슈·시모노세키", "33.9578, 130.9415", "Shimonoseki+Japan"),
+    ("🦁", "벳푸·유후인", "33.2794, 131.5000", "Beppu+Onsen+Japan"),
+    ("🏜️", "돗토리 사구", "35.5396, 134.2280", "Tottori+Sand+Dunes+Japan"),
+    ("🏜️", "요나고·마쓰에", "35.4723, 133.0505", "Matsue+Castle+Japan"),
+    ("🦌", "히로시마·미야지마", "34.2959, 132.3198", "Itsukushima+Shrine+Miyajima+Japan"),
 ]
 
 
@@ -214,6 +287,7 @@ main{padding:10px 0 60px}
 .act p{font-size:14.5px;color:var(--ink2);margin-top:3px}
 .foods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .foods.threeup{grid-template-columns:repeat(3,1fr)}
+.foods.twoup{grid-template-columns:repeat(2,1fr);max-width:640px}
 .food{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .food figure{margin:0;background:#eef2f8}
 .food img{width:100%;aspect-ratio:1/1;object-fit:cover}
@@ -235,6 +309,7 @@ main{padding:10px 0 60px}
 .vote .vlead{text-align:center;color:#dbe6f7;margin-top:8px;font-size:15.5px}
 .vstep{margin-top:22px;background:rgba(255,255,255,.98);color:var(--ink);border-radius:16px;padding:16px}
 .vstep h3{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.vstep h3 .cnt{margin-left:auto;font-size:13px;font-weight:800;color:#1e3a8a;background:#eaf1ff;border-radius:999px;padding:3px 10px}
 .vstep h3 span.n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px}
 .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .opt{position:relative;display:flex;cursor:pointer}
@@ -285,6 +360,10 @@ td .tname{font-weight:800;font-size:15.5px;display:flex;gap:7px;align-items:cent
 td.cnum{width:44px;white-space:nowrap}
 td.cname{min-width:168px}
 td .t1{color:var(--ink2);font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.pill.p3{background:#dcfce7;color:#166534}
+.pill.p2{background:#fef3c7;color:#92400e}
+.pill.p1{background:#e2e8f0;color:#334155}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:18px}
 .linkcard{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;
   border:1px solid var(--line);border-radius:16px;padding:15px 16px;background:#fff;box-shadow:var(--shadow)}
@@ -321,6 +400,7 @@ footer a{color:#475467}
   .step{width:20px;height:20px;font-size:12px;margin:0}
   .foods{grid-template-columns:1fr 1fr;gap:8px}
   .foods.threeup{grid-template-columns:1fr 1fr}
+  .foods.twoup{grid-template-columns:1fr 1fr}
   .food h5{font-size:14px}
   .food p{font-size:12.5px}
   .opts{grid-template-columns:1fr 1fr}
@@ -347,10 +427,10 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🇯🇵 우리 가족의 일본 여행 선택 페이지</title>
-<meta name="description" content="이번 설날, 우리 가족이 갈 일본 여행지 4곳(나고야+시라카와고, 시즈오카+후지노미야+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키)을 사진으로 비교하고 아이들이 직접 투표하는 페이지.">
+<meta name="description" content="이번 설날, 우리 가족이 갈 일본 여행지 7곳(나고야+시라카와고, 시즈오카+후지노미야+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키, 벳푸+유후인+아프리칸 사파리, 돗토리+요나고+마쓰에, 히로시마+미야지마)을 사진으로 비교하고 아이들이 직접 투표하는 페이지. 렌터카 없이 대중교통으로 가는 일정이에요.">
 <meta name="theme-color" content="#0b1736">
 <meta property="og:title" content="🇯🇵 우리 가족의 일본 여행 선택 페이지">
-<meta property="og:description" content="이번 설날 어디로 떠나볼까? 사진으로 구경하고 우리 가족 여행지를 골라보세요.">
+<meta property="og:description" content="이번 설날 어디로 떠나볼까? 일본 후보 7곳을 사진으로 구경하고 우리 가족 여행지를 골라보세요.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%87%AF%F0%9F%87%B5%3C/text%3E%3C/svg%3E">
 <style>__CSS__</style>
@@ -364,12 +444,12 @@ def build():
     out = [HEAD.replace("__CSS__", CSS)]
     # hero
     out.append('<header class="hero">\n  <div class="wrap hero-inner">\n')
-    out.append('    <p class="kicker">설날 연휴 · 가족 여행 후보 4곳</p>\n')
+    out.append('    <p class="kicker">설날 연휴 · 가족 여행 후보 7곳</p>\n')
     out.append("    <h1>🇯🇵 우리 가족의 일본 여행 선택 페이지</h1>\n")
     out.append('    <p class="hero-sub">이번 설날 어디로 떠나볼까?</p>\n')
-    out.append('    <p class="hero-lead">이번 설날에는 일본으로 여행을 떠나요! 눈 덮인 마을, 커다란 후지산, 신기한 동물과 맛있는 음식까지. 사진을 구경하고 가장 가고 싶은 곳을 골라보세요.</p>\n')
+    out.append('    <p class="hero-lead">이번 설날에는 일본으로 여행을 떠나요! 눈 덮인 마을, 커다란 후지산, 사자와 기린이 있는 사파리, 바다 위의 빨간 문까지. 사진을 구경하고 가장 가고 싶은 곳을 골라보세요.</p>\n')
     out.append('    <div class="hero-pics">\n')
-    for code, alt in (("04", "눈 덮인 시라카와고 마을"), ("02", "호수 너머의 후지산"), ("03", "겨울밤 하코다테 야경")):
+    for code, alt in (("04", "눈 덮인 시라카와고 마을"), ("15", "호수 너머의 후지산"), ("61", "아프리칸 사파리의 사자")):
         out.append(f'      <figure>{media(code, alt, "(max-width:640px) 30vw, 280px")}</figure>\n')
     out.append('    </div>\n')
     out.append('    <nav class="quick" aria-label="지역 바로가기">\n')
@@ -405,7 +485,11 @@ def build():
             out.append('    </article>\n')
         out.append('  </div>\n')
         out.append(f'  <h4 class="block-title">{html.escape(r["food_title"])}</h4>\n')
-        foods_cls = "foods threeup" if r.get("foods_cols") == 3 else "foods"
+        foods_cls = "foods"
+        if r.get("foods_cols") == 3:
+            foods_cls = "foods threeup"
+        elif r.get("foods_cols") == 2:
+            foods_cls = "foods twoup"
         out.append(f'  <div class="{foods_cls}">\n')
         for code, name, body in r["foods"]:
             out.append('    <article class="food">\n')
@@ -421,11 +505,11 @@ def build():
     # vote
     out.append('<section class="vote" id="vote" aria-labelledby="h-vote">\n')
     out.append('  <h2 id="h-vote">🏆 우리 가족 여행지 투표!</h2>\n')
-    out.append('  <p class="vlead">이제 네 곳을 모두 구경했어요. 어디가 가장 마음에 들었나요?<br>아이들이 직접 골라보세요!</p>\n')
-    out.append('  <div class="vstep">\n    <h3><span class="n" aria-hidden="true">1</span> 내가 가장 가고 싶은 여행지는?</h3>\n')
-    out.append('    <div class="opts" role="radiogroup" aria-label="가장 가고 싶은 여행지">\n')
+    out.append('  <p class="vlead">이제 일곱 곳을 모두 구경했어요. 어디가 가장 마음에 들었나요?<br>아이들이 직접 골라보세요! 두세 곳을 골라도 괜찮아요.</p>\n')
+    out.append('  <div class="vstep">\n    <h3><span class="n" aria-hidden="true">1</span> 내가 가고 싶은 여행지는?<span class="cnt" id="cnt">0곳 선택</span></h3>\n')
+    out.append('    <div class="opts" role="group" aria-label="가고 싶은 여행지">\n')
     for r in REGIONS:
-        out.append(f'      <label class="opt"><input type="radio" name="place" value="{r["id"]}">'
+        out.append(f'      <label class="opt"><input type="checkbox" name="place" value="{r["id"]}">'
                    f'<span class="box">{media(r["vote_img"], r["name"] + " 대표 사진", "45vw, 320px")}'
                    f'<span class="lb">{r["emoji"]} {html.escape(r["vote_label"])}<small>{html.escape(r["vote_sub"])}</small></span></span></label>\n')
     out.append('    </div>\n  </div>\n')
@@ -439,7 +523,7 @@ def build():
     out.append('    <p class="pname" id="pname">아직 고르지 않았어요</p>\n')
     out.append('    <p class="preason" id="preason">마음에 드는 이유도 함께 골라보세요.</p>\n  </div>\n')
     out.append('  <button class="done" id="done" type="button" disabled>우리 가족 선택 완료!</button>\n')
-    out.append('  <p class="hint" id="hint">여행지와 이유를 고르면 버튼이 켜져요.</p>\n')
+    out.append('  <p class="hint" id="hint">여행지를 한 곳 이상 고르면 버튼이 켜져요.</p>\n')
     out.append('  <div class="result" id="result" role="status" aria-live="polite">\n')
     out.append('    <p class="emoji" id="rEmoji">🎉</p>\n')
     out.append('    <p class="r1">우리 가족의 선택</p>\n')
@@ -452,14 +536,16 @@ def build():
     # parents
     out.append('<section class="parents" id="parents" aria-labelledby="h-parents">\n')
     out.append('  <h2 id="h-parents">🧭 부모님을 위한 한눈에 비교</h2>\n')
-    out.append('  <p class="sub">설날 연휴에 4~6세 아이와 함께 간다면 — 무엇을 보고, 무엇을 타고, 이동은 얼마나 걸리는지 정리했어요.</p>\n')
-    out.append('  <div class="tablewrap"><table>\n    <thead><tr><th>지역</th><th>한 줄 특징</th><th>아이들이 좋아할 것</th><th>이동 팁</th></tr></thead>\n    <tbody>\n')
-    for num, emo, name, feat, kids, tip in COMPARE:
+    out.append('  <p class="sub">설날 연휴에 4~6세 아이와 함께, <strong>렌터카 없이</strong> 대중교통과 일일투어만으로 간다면 — 무엇을 보고, 아이가 좋아할 것과 이동할 때 미리 알아둘 점을 정리했어요.</p>\n')
+    out.append('  <div class="tablewrap"><table>\n    <thead><tr><th>지역</th><th>한 줄 특징</th><th>아이들이 좋아할 것</th><th>렌터카 없이</th><th>어른이 미리 알아둘 점</th></tr></thead>\n    <tbody>\n')
+    for num, emo, name, feat, kids, transit, caution in COMPARE:
+        cls = {"매우 좋음": "p3", "좋음": "p2", "보통": "p1"}.get(transit, "p1")
         out.append(f'      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">{num}</td>'
                    f'<td class="cname">{emo} {html.escape(name)}</td>'
                    f'<td data-l="한 줄 특징" class="t1">{html.escape(feat)}</td>'
                    f'<td data-l="아이들이 좋아할 것">{html.escape(kids)}</td>'
-                   f'<td data-l="이동 팁" class="t1">{html.escape(tip)}</td></tr>\n')
+                   f'<td data-l="렌터카 없이"><span class="pill {cls}">{html.escape(transit)}</span></td>'
+                   f'<td data-l="어른이 미리 알아둘 점" class="t1">{html.escape(caution)}</td></tr>\n')
     out.append('    </tbody>\n  </table></div>\n')
     out.append('  <h3 style="margin-top:26px;font-size:17px">🔗 공식 관광 안내 링크</h3>\n')
     out.append('  <div class="links">\n')
@@ -470,7 +556,7 @@ def build():
                    f'<span class="lu">{html.escape(host)}</span></a>\n')
     out.append('  </div>\n')
     out.append('  <div class="where">\n    <h3>📍 여행지 위치 한눈에</h3>\n')
-    out.append('    <p class="s">지도를 누르면 해당 지역이 열려요. 나고야·시즈오카·기타큐슈는 서로 남쪽으로 이어지고, 하코다테는 북쪽으로 멀리 떨어져 있어요.</p>\n')
+    out.append('    <p class="s">지도를 누르면 해당 지역이 열려요. 나고야·시즈오카·기타큐슈·벳푸·돗토리·히로시마는 일본을 따라 남서로 이어지고, 하코다테는 북쪽으로 멀리 떨어져 있어요.</p>\n')
     out.append('    <div class="locs">\n')
     for emo, name, coord, q in LOCATIONS:
         out.append(f'      <div class="loc"><div class="ln">{emo} {html.escape(name)}</div>'
@@ -483,47 +569,54 @@ def build():
     out.append('  </div>\n</section>\n\n</div>\n</main>\n')
 
     out.append('<footer><div class="wrap">\n')
-    out.append('  <p>🇯🇵 우리 가족의 일본 여행 선택 페이지 · 2026년 11월 30일 제작</p>\n')
-    out.append('  <p>여행지 설명과 사진은 가족이 나눈 ChatGPT 대화의 마지막 비교 정리에서 가져왔고, 사진은 그 대화에 쓰인 웹 검색 결과 이미지를 내려받아 저장했어요.</p>\n')
+    out.append('  <p>🇯🇵 우리 가족의 일본 여행 선택 페이지 · 2026년 11월 30일 제작 (7곳 확장)</p>\n')
+    out.append('  <p>여행지 설명과 사진은 가족이 나눈 ChatGPT 대화(<a href="https://chatgpt.com/share/6b0d508a-2f38-83ec-96cf-353b8f663c68" target="_blank" rel="noopener">공유 링크</a>)의 마지막 정리에서 가져왔고, 사진은 그 대화에 쓰인 웹 검색 결과 이미지를 내려받아 저장했어요.</p>\n')
     out.append('</div></footer>\n')
 
+    places_js = {
+        r["id"]: {"emoji": r["emoji"], "label": r["vote_label"], "full": f'{r["emoji"]} {r["name"]}'}
+        for r in REGIONS
+    }
+    reasons_js = {rid: label for rid, emo, label in REASONS}
     JS = """
 <script>
 (function(){
-  var KEY='japan-family-trip-choice-v1';
-  var PLACES={
-    nagoya:{emoji:'\\u2744\\uFE0F',label:'\\uB098\\uACE0\\uC57C + \\uC2DC\\uB77C\\uCE74\\uC640\\uACE0',full:'\\u2744\\uFE0F \\uB098\\uACE0\\uC57C + \\uC2DC\\uB77C\\uCE74\\uC640\\uACE0'},
-    shizuoka:{emoji:'\\uD83D\\uDDFB',label:'\\uC2DC\\uC988\\uC624\\uCE74',full:'\\uD83D\\uDDFB \\uC2DC\\uC988\\uC624\\uCE74 + \\uD6C4\\uC9C0\\uB178\\uBBF8\\uC57C + \\uD6C4\\uC9C0\\uC0B0'},
-    hakodate:{emoji:'\\uD83D\\uDC12',label:'\\uD558\\uCF54\\uB2E4\\uD14C',full:'\\uD83D\\uDC12 \\uD558\\uCF54\\uB2E4\\uD14C + \\uC544\\uC624\\uBAA8\\uB9AC \\uADFC\\uAD50'},
-    kitakyushu:{emoji:'\\uD83D\\uDC27',label:'\\uAE30\\uD0C0\\uD050\\uC288',full:'\\uD83D\\uDC27 \\uAE30\\uD0C0\\uD050\\uC288 + \\uC2DC\\uBAA8\\uB178\\uC138\\uD0A4'}
-  };
-  var REASONS={snow:'\\uB208 \\uAD6C\\uACBD\\uACFC \\uC7AC\\uBBF8\\uC788\\uB294 \\uCCB4\\uD5D8',animal:'\\uB3D9\\uBB3C\\uACFC \\uC790\\uC5F0',food:'\\uB9DB\\uC788\\uB294 \\uC74C\\uC2DD',ride:'\\uAE30\\uCC28, \\uBC30, \\uB180\\uC774\\uAE30\\uAD6C'};
+  var KEY='japan-family-trip-choice-v2';
+  var PLACES=__PLACES__;
+  var REASONS=__REASONS__;
   var pname=document.getElementById('pname'), preason=document.getElementById('preason');
   var done=document.getElementById('done'), hint=document.getElementById('hint');
+  var cnt=document.getElementById('cnt');
   var result=document.getElementById('result'), rName=document.getElementById('rName');
   var rReason=document.getElementById('rReason'), rEmoji=document.getElementById('rEmoji');
   var rDate=document.getElementById('rDate'), reset=document.getElementById('reset');
+  var SEL='input[name="place"]';
+  function selected(){
+    return Array.prototype.map.call(document.querySelectorAll(SEL+':checked'), function(e){return e.value;});
+  }
   function pick(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null;}
+  function names(list){return list.filter(function(v){return PLACES[v];}).map(function(v){return PLACES[v].full;});}
   function refresh(){
-    var p=pick('place'), r=pick('reason');
-    pname.textContent = p ? PLACES[p].full : '\\uC544\\uC9C1 \\uACE0\\uB974\\uC9C0 \\uC54A\\uC558\\uC5B4\\uC694';
-    preason.textContent = r ? '\\uC120\\uD0DD \\uC774\\uC720: '+REASONS[r] : '\\uB9C8\\uC74C\\uC5D0 \\uB4DC\\uB294 \\uC774\\uC720\\uB3C4 \\uD568\\uAED8 \\uACE8\\uB77C\\uBCF4\\uC138\\uC694.';
-    var ok = !!(p && r);
-    done.disabled = !ok;
-    hint.textContent = ok ? '\\uC774\\uC81C \\uB2E4 \\uACE8\\uB790\\uC5B4\\uC694! \\uBC84\\uD2BC\\uC744 \\uB20C\\uB7EC\\uBCF4\\uC138\\uC694.' : '\\uC5EC\\uD589\\uC9C0\\uC640 \\uC774\\uC720\\uB97C \\uACE0\\uB974\\uBA74 \\uBC84\\uD2BC\\uC774 \\uCF1C\\uC838\\uC694.';
+    var sel=selected(), r=pick('reason'), list=names(sel);
+    cnt.textContent = sel.length+'곳 선택';
+    pname.textContent = list.length ? list.join(' · ') : '아직 고르지 않았어요';
+    preason.textContent = r ? '선택 이유: '+REASONS[r] : '마음에 드는 이유도 함께 골라보세요.';
+    done.disabled = sel.length===0;
+    hint.textContent = sel.length ? '이제 버튼을 눌러 우리 가족 선택을 기록해요.' : '여행지를 한 곳 이상 고르면 버튼이 켜져요.';
   }
   function show(saved){
-    if(!saved || !saved.place || !PLACES[saved.place]) return;
-    var p=PLACES[saved.place];
-    rEmoji.textContent=p.emoji;
-    rName.textContent=p.full;
-    rReason.textContent='\\uC120\\uD0DD \\uC774\\uC720: '+(REASONS[saved.reason]||'-');
+    if(!saved) return;
+    var list=names(saved.places||[]);
+    if(!list.length) return;
+    rEmoji.textContent = list.length===1 ? PLACES[saved.places[0]].emoji : '🎉';
+    rName.textContent = list.join(' · ');
+    rReason.textContent = saved.reason ? '선택 이유: '+(REASONS[saved.reason]||'-') : list.length+'곳을 골랐어요!';
     var d=saved.at?new Date(saved.at):null;
-    rDate.textContent = d ? ('\\uAE30\\uB85D\\uD55C \\uB0A0: '+d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.') : '';
+    rDate.textContent = d ? ('기록한 날: '+d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.') : '';
     result.classList.add('show');
   }
   function save(){
-    var s={place:pick('place'),reason:pick('reason'),at:Date.now()};
+    var s={places:selected(),reason:pick('reason'),at:Date.now()};
     try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
     show(s);
     result.scrollIntoView({behavior:'smooth',block:'center'});
@@ -533,30 +626,34 @@ def build():
       var raw=localStorage.getItem(KEY);
       if(!raw) return;
       var s=JSON.parse(raw);
-      if(!s||!s.place) return;
-      var pr=document.querySelector('input[name="place"][value="'+s.place+'"]');
-      if(pr) pr.checked=true;
-      var rr=document.querySelector('input[name="reason"][value="'+s.reason+'"]');
-      if(rr) rr.checked=true;
+      if(!s||!s.places||!s.places.length) return;
+      s.places.forEach(function(v){
+        var el=document.querySelector(SEL+'[value="'+v+'"]');
+        if(el) el.checked=true;
+      });
+      if(s.reason){
+        var rr=document.querySelector('input[name="reason"][value="'+s.reason+'"]');
+        if(rr) rr.checked=true;
+      }
       refresh(); show(s);
     }catch(e){}
   }
-  document.querySelectorAll('input[name="place"],input[name="reason"]').forEach(function(el){
+  document.querySelectorAll(SEL+',input[name="reason"]').forEach(function(el){
     el.addEventListener('change',function(){refresh();});
   });
   done.addEventListener('click',save);
   reset.addEventListener('click',function(){
     try{localStorage.removeItem(KEY);}catch(e){}
-    document.querySelectorAll('input[name="place"],input[name="reason"]').forEach(function(el){el.checked=false;});
+    document.querySelectorAll(SEL+',input[name="reason"]').forEach(function(el){el.checked=false;});
     result.classList.remove('show'); refresh();
   });
   refresh(); restore();
-  // smooth anchor scrolling has CSS scroll-margin; nothing else needed
 })();
 </script>
 </body>
 </html>
-"""
+""".replace("__PLACES__", json.dumps(places_js, ensure_ascii=False)).replace("__REASONS__", json.dumps(reasons_js, ensure_ascii=False))
+
     out.append(JS)
     with open("index.html", "w", encoding="utf-8") as f:
         f.write("".join(out))
