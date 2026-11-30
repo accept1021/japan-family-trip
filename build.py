@@ -237,11 +237,11 @@ main{padding:10px 0 60px}
 .vstep h3{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
 .vstep h3 span.n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px}
 .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.opt{position:relative;display:block;cursor:pointer}
+.opt{position:relative;display:flex;cursor:pointer}
 .opt input{position:absolute;opacity:0;width:1px;height:1px}
-.opt .box{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.15s;height:100%}
+.opt .box{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.15s;height:100%;flex:1;display:flex;flex-direction:column;min-width:0}
 .opt img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#eef2f8}
-.opt .lb{padding:8px 10px 11px;font-size:14.5px;font-weight:700;line-height:1.35}
+.opt .lb{padding:8px 10px 11px;font-size:14.5px;font-weight:700;line-height:1.35;flex:1}
 .opt .lb small{display:block;font-size:12.5px;color:var(--ink2);font-weight:600;margin-top:2px}
 .opt input:checked + .box{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
 .opt input:focus-visible + .box{outline:3px solid #2563eb;outline-offset:2px}
