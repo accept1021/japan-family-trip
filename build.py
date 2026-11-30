@@ -346,6 +346,29 @@ main{padding:10px 0 60px}
 .result .emoji{font-size:34px;line-height:1}
 .reset{margin-top:12px;background:none;border:1px solid #f0c46a;color:#92400e;border-radius:999px;
   padding:7px 15px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+/* ---------- tally ---------- */
+.tally{margin-top:18px;background:#fff;color:var(--ink);border-radius:16px;padding:16px}
+.tally-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tally-head h3{font-size:16px;font-weight:800}
+.tally-sum{margin-left:auto;font-size:12.5px;font-weight:800;color:#1e3a8a;background:#eaf1ff;
+  border-radius:999px;padding:4px 11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tally-list{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:5px;align-items:center}
+.trow .tl{display:flex;align-items:center;gap:6px;min-width:0;font-size:14.5px;font-weight:700}
+.trow .tr{flex:0 0 auto;width:20px;text-align:center;font-size:13px;line-height:1}
+.trow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow .tc{font-size:14px;font-weight:800;color:#1e3a8a;font-variant-numeric:tabular-nums}
+.trow.lead .tc{color:#b45309}
+.trow.lead .nm{color:#b45309}
+.tbar{grid-column:1/-1;height:8px;background:#e8eefa;border-radius:999px;overflow:hidden}
+.tbar > i{display:block;height:100%;width:0;background:#2563eb;border-radius:999px;
+  transition:width .45s ease;min-width:0}
+.tally-note{margin-top:12px;font-size:12.5px;color:var(--ink2);text-align:center;line-height:1.5}
+.tally-foot{margin-top:12px;display:flex;justify-content:center}
+.tally-reset{background:#fff;border:1px solid #f0c46a;color:#92400e;border-radius:999px;
+  padding:8px 16px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s}
+.tally-reset:hover{background:#fff7e6}
+.tally-reset:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 
 /* ---------- parents ---------- */
 .parents{margin-top:34px}
@@ -405,6 +428,11 @@ footer a{color:#475467}
   .food p{font-size:12.5px}
   .opts{grid-template-columns:1fr 1fr}
   .opt .lb{font-size:13.5px}
+  .tally{padding:14px}
+  .tally-head h3{font-size:15px}
+  .tally-sum{margin-left:0;width:100%;text-align:center}
+  .trow .tl{font-size:13.5px}
+  .tally-note{font-size:12px}
   .hero-inner{padding:26px 0 24px}
   .hero-pics{gap:5px}
   /* stacked comparison table */
@@ -522,15 +550,24 @@ def build():
     out.append('  <div class="picked">\n    <p class="plabel">내가 고른 여행지</p>\n')
     out.append('    <p class="pname" id="pname">아직 고르지 않았어요</p>\n')
     out.append('    <p class="preason" id="preason">마음에 드는 이유도 함께 골라보세요.</p>\n  </div>\n')
-    out.append('  <button class="done" id="done" type="button" disabled>우리 가족 선택 완료!</button>\n')
+    out.append('  <button class="done" id="done" type="button" disabled>🗳️ 이 선택으로 투표하기!</button>\n')
     out.append('  <p class="hint" id="hint">여행지를 한 곳 이상 고르면 버튼이 켜져요.</p>\n')
     out.append('  <div class="result" id="result" role="status" aria-live="polite">\n')
     out.append('    <p class="emoji" id="rEmoji">🎉</p>\n')
-    out.append('    <p class="r1">우리 가족의 선택</p>\n')
+    out.append('    <p class="r1">투표 완료 · 우리 가족의 선택</p>\n')
     out.append('    <p class="r2" id="rName"></p>\n')
     out.append('    <p class="r3" id="rReason"></p>\n')
     out.append('    <p class="r4" id="rDate"></p>\n')
     out.append('    <button class="reset" id="reset" type="button">다시 고르기</button>\n')
+    out.append('  </div>\n')
+    out.append('  <div class="tally" id="tally">\n')
+    out.append('    <div class="tally-head">\n')
+    out.append('      <h3>📊 지금까지 누적 투표 현황</h3>\n')
+    out.append('      <span class="tally-sum" id="tallySum">0회 투표 · 총 0표</span>\n')
+    out.append('    </div>\n')
+    out.append('    <ul class="tally-list" id="tallyList"></ul>\n')
+    out.append('    <p class="tally-note">이 기기(브라우저)에 누적 저장돼요. 가족이 차례로 선택하고 투표해 보세요!</p>\n')
+    out.append('    <div class="tally-foot"><button class="tally-reset" id="tallyReset" type="button">🔄 투표 리셋</button></div>\n')
     out.append('  </div>\n</section>\n\n')
 
     # parents
@@ -574,15 +611,19 @@ def build():
     out.append('</div></footer>\n')
 
     places_js = {
-        r["id"]: {"emoji": r["emoji"], "label": r["vote_label"], "full": f'{r["emoji"]} {r["name"]}'}
+        r["id"]: {"emoji": r["emoji"], "label": r["vote_label"], "full": f'{r["emoji"]} {r["name"]}',
+                 "color": r["color"]}
         for r in REGIONS
     }
+    place_ids = [r["id"] for r in REGIONS]
     reasons_js = {rid: label for rid, emo, label in REASONS}
     JS = """
 <script>
 (function(){
   var KEY='japan-family-trip-choice-v2';
+  var TKEY='japan-family-trip-tally-v1';
   var PLACES=__PLACES__;
+  var PLACE_IDS=__PLACE_IDS__;
   var REASONS=__REASONS__;
   var pname=document.getElementById('pname'), preason=document.getElementById('preason');
   var done=document.getElementById('done'), hint=document.getElementById('hint');
@@ -590,19 +631,25 @@ def build():
   var result=document.getElementById('result'), rName=document.getElementById('rName');
   var rReason=document.getElementById('rReason'), rEmoji=document.getElementById('rEmoji');
   var rDate=document.getElementById('rDate'), reset=document.getElementById('reset');
+  var tallySum=document.getElementById('tallySum'), tallyList=document.getElementById('tallyList');
+  var tallyReset=document.getElementById('tallyReset');
   var SEL='input[name="place"]';
+  var ALL='input[name="place"],input[name="reason"]';
   function selected(){
     return Array.prototype.map.call(document.querySelectorAll(SEL+':checked'), function(e){return e.value;});
   }
   function pick(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null;}
   function names(list){return list.filter(function(v){return PLACES[v];}).map(function(v){return PLACES[v].full;});}
+  function clearSelection(){
+    Array.prototype.forEach.call(document.querySelectorAll(ALL),function(el){el.checked=false;});
+  }
   function refresh(){
     var sel=selected(), r=pick('reason'), list=names(sel);
     cnt.textContent = sel.length+'곳 선택';
     pname.textContent = list.length ? list.join(' · ') : '아직 고르지 않았어요';
-    preason.textContent = r ? '선택 이유: '+REASONS[r] : '마음에 드는 이유도 함께 골라보세요.';
+    preason.textContent = r ? '선택 이유: '+REASONS[r] : '마음에 드는 이유도 함께 골라볼 수 있어요.';
     done.disabled = sel.length===0;
-    hint.textContent = sel.length ? '이제 버튼을 눌러 우리 가족 선택을 기록해요.' : '여행지를 한 곳 이상 고르면 버튼이 켜져요.';
+    hint.textContent = sel.length ? '이제 버튼을 눌러 투표해요.' : '여행지를 한 곳 이상 고르면 버튼이 켜져요.';
   }
   function show(saved){
     if(!saved) return;
@@ -615,44 +662,100 @@ def build():
     rDate.textContent = d ? ('기록한 날: '+d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.') : '';
     result.classList.add('show');
   }
+  // ---------- 누적 표수 ----------
+  function emptyTally(){return {counts:{},votes:0,history:[]};}
+  function loadTally(){
+    var t=emptyTally();
+    try{
+      var raw=localStorage.getItem(TKEY);
+      if(!raw) return t;
+      var s=JSON.parse(raw);
+      if(!s||typeof s!=='object') return t;
+      if(s.counts&&typeof s.counts==='object'){
+        PLACE_IDS.forEach(function(id){
+          var n=parseInt(s.counts[id],10);
+          if(n>0) t.counts[id]=n;
+        });
+      }
+      t.votes=parseInt(s.votes,10)||0;
+      if(Object.prototype.toString.call(s.history)==='[object Array]') t.history=s.history.slice(0,10);
+    }catch(e){}
+    return t;
+  }
+  function saveTally(t){try{localStorage.setItem(TKEY,JSON.stringify(t));}catch(e){}}
+  var rows=[];
+  PLACE_IDS.forEach(function(id){
+    var li=document.createElement('li'); li.className='trow';
+    var tl=document.createElement('span'); tl.className='tl';
+    var tr=document.createElement('span'); tr.className='tr';
+    var nm=document.createElement('span'); nm.className='nm'; nm.textContent=PLACES[id].emoji+' '+PLACES[id].label;
+    tl.appendChild(tr); tl.appendChild(nm);
+    var tc=document.createElement('span'); tc.className='tc';
+    var bar=document.createElement('span'); bar.className='tbar';
+    var fill=document.createElement('i'); fill.style.background=PLACES[id].color||'#2563eb';
+    bar.appendChild(fill);
+    li.appendChild(tl); li.appendChild(tc); li.appendChild(bar);
+    tallyList.appendChild(li);
+    rows.push({id:id,li:li,tr:tr,tc:tc,fill:fill});
+  });
+  function renderTally(t){
+    var max=0, tot=0;
+    PLACE_IDS.forEach(function(id){var n=(t.counts&&t.counts[id])||0; if(n>max)max=n; tot+=n;});
+    rows.forEach(function(row){
+      var n=(t.counts&&t.counts[row.id])||0;
+      row.tc.textContent=n+'표';
+      row.fill.style.width = max>0 ? (n/max*100)+'%' : '0%';
+      var lead = max>0 && n===max;
+      row.li.className = lead ? 'trow lead' : 'trow';
+      row.tr.textContent = lead ? '🥇' : '';
+    });
+    tallySum.textContent = (t.votes||0)+'회 투표 · 총 '+tot+'표';
+  }
   function save(){
-    var s={places:selected(),reason:pick('reason'),at:Date.now()};
+    var sel=selected();
+    if(!sel.length) return;
+    var s={places:sel,reason:pick('reason'),at:Date.now()};
     try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+    var t=loadTally();
+    sel.forEach(function(id){ if(PLACES[id]) t.counts[id]=(t.counts[id]||0)+1; });
+    t.votes=(t.votes||0)+1;
+    t.history=[{places:sel,reason:s.reason,at:s.at}].concat(t.history||[]).slice(0,10);
+    saveTally(t);
     show(s);
+    renderTally(t);
+    clearSelection();
+    refresh();
+    hint.textContent='투표 완료! 다음 사람도 골라보세요.';
     result.scrollIntoView({behavior:'smooth',block:'center'});
   }
   function restore(){
-    try{
-      var raw=localStorage.getItem(KEY);
-      if(!raw) return;
-      var s=JSON.parse(raw);
-      if(!s||!s.places||!s.places.length) return;
-      s.places.forEach(function(v){
-        var el=document.querySelector(SEL+'[value="'+v+'"]');
-        if(el) el.checked=true;
-      });
-      if(s.reason){
-        var rr=document.querySelector('input[name="reason"][value="'+s.reason+'"]');
-        if(rr) rr.checked=true;
-      }
-      refresh(); show(s);
-    }catch(e){}
+    renderTally(loadTally());
   }
-  document.querySelectorAll(SEL+',input[name="reason"]').forEach(function(el){
+  document.querySelectorAll(ALL).forEach(function(el){
     el.addEventListener('change',function(){refresh();});
   });
   done.addEventListener('click',save);
   reset.addEventListener('click',function(){
     try{localStorage.removeItem(KEY);}catch(e){}
-    document.querySelectorAll(SEL+',input[name="reason"]').forEach(function(el){el.checked=false;});
+    clearSelection();
     result.classList.remove('show'); refresh();
+  });
+  tallyReset.addEventListener('click',function(){
+    if(!window.confirm('지금까지 누적된 투표 결과를 모두 0표로 초기화할까요?')) return;
+    try{localStorage.removeItem(TKEY);}catch(e){}
+    try{localStorage.removeItem(KEY);}catch(e){}
+    clearSelection();
+    result.classList.remove('show');
+    renderTally(emptyTally());
+    refresh();
+    hint.textContent='누적 투표를 0표로 초기화했어요.';
   });
   refresh(); restore();
 })();
 </script>
 </body>
 </html>
-""".replace("__PLACES__", json.dumps(places_js, ensure_ascii=False)).replace("__REASONS__", json.dumps(reasons_js, ensure_ascii=False))
+""".replace("__PLACES__", json.dumps(places_js, ensure_ascii=False)).replace("__REASONS__", json.dumps(reasons_js, ensure_ascii=False)).replace("__PLACE_IDS__", json.dumps(place_ids))
 
     out.append(JS)
     with open("index.html", "w", encoding="utf-8") as f:
