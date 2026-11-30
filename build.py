@@ -28,23 +28,25 @@ REGIONS = [
         vote_img="04", map_q="Nagoya+Station+Japan", color="#3b82f6", color2="#1d4ed8",
     ),
     dict(
-        id="shizuoka", num="②", emoji="🗻", name="시즈오카 + 후지산",
-        tagline="커다란 산과 자연 탐험", headline="커다란 후지산을 만나러 가요!",
-        desc="일본에서 가장 유명한 산인 후지산이 있는 지역이에요. 하얀 눈을 쓴 후지산을 아주 가까이에서 볼 수 있어요.",
-        gallery=[("15", "호수 너머로 보이는 후지산"), ("16", "후지 사파리파크의 기린"), ("17", "후지산 아래 눈 덮인 마을")],
+        id="shizuoka", num="②", emoji="🗻", name="시즈오카 + 후지노미야 + 후지산",
+        tagline="커다란 산과 폭포, 신기한 동물", headline="🗻 후지산과 신비로운 폭포를 찾아서!",
+        desc="일본에서 가장 유명한 산인 후지산이 있는 지역이에요. 후지노미야에서는 하얀 실처럼 흘러내리는 폭포와 후지산을 지키는 신사, 사파리파크까지 함께 만날 수 있어요. 하얀 눈을 쓴 후지산을 아주 가까이에서 볼 수 있어요.",
+        gallery=[("15", "호수 너머로 보이는 후지산"), ("16", "후지 사파리파크의 기린"), ("57", "후지노미야 시내에서 바라본 후지산")],
         acts=[
-            ("18", "후지산 사진 찍기", "커다란 후지산과 예쁜 호수를 배경으로 가족사진을 찍어요!"),
-            ("19", "후지 사파리파크", "사파리 버스를 타고 사자와 기린 같은 동물들을 가까이에서 만나요."),
-            ("20", "오시노핫카이", "맑고 신기한 물이 있는 예쁜 마을을 구경해요."),
-            ("21", "로프웨이 타기", "케이블카를 타고 높은 곳에서 산과 바다를 구경해요."),
+            ("50", "시라이토 폭포", "후지산의 지하수가 흘러나와 만들어진 아름다운 폭포예요. 폭포가 하얀 실처럼 여러 갈래로 흘러내려요."),
+            ("51", "후지산 혼구 센겐타이샤", "후지산을 지키는 신을 모시는 신사예요. 맑은 샘물과 예쁜 연못도 볼 수 있어요."),
+            ("52", "후지산 세계유산센터", "후지산에 대해 재미있게 배울 수 있는 곳이에요. 건물도 독특하게 생겼어요."),
+            ("53", "후지 사파리파크", "사파리 버스를 타고 사자와 기린을 가까이에서 만나요!"),
+            ("54", "다누키호수", "호수에 비친 후지산을 구경하고 아름다운 자연 속에서 산책해요."),
         ],
-        food_title="🍜 시즈오카에서 먹어볼 음식",
-        foods=[("22", "시즈오카 오뎅", "꼬치에 꽂은 따뜻한 어묵"), ("23", "사쿠라에비 튀김", "벚꽃처럼 예쁜 작은 새우 튀김"),
-               ("24", "장어덮밥", "달콤한 소스의 장어와 밥"), ("25", "녹차 아이스크림", "향긋하고 달콤한 녹차 디저트")],
-        recommend="큰 산과 동물을 좋아하고, 예쁜 자연 속에서 사진을 많이 찍고 싶은 어린이!",
-        note="후지산은 날씨에 따라 구름에 가려질 수 있어요. 후지산 관광과 시즈오카 시내 관광은 이동 계획을 잘 세워야 해요.",
-        vote_label="시즈오카", vote_sub="후지산과 동물 사파리",
-        vote_img="15", map_q="Mount+Fuji+Japan", color="#8b5cf6", color2="#5b21b6",
+        food_title="🍜 시즈오카·후지노미야에서 먹어볼 음식", foods_cols=3,
+        foods=[("22", "시즈오카 오뎅", "꼬치에 꽂은 따뜻한 어묵"), ("55", "후지노미야 야키소바", "쫄깃한 면으로 만든 지역 명물 볶음면"),
+               ("23", "사쿠라에비 튀김", "벚꽃처럼 예쁜 작은 새우 튀김"), ("24", "장어덮밥", "달콤한 소스의 장어와 밥"),
+               ("56", "아사기리 고원 아이스크림", "후지산 기슭의 우유로 만든 부드러운 아이스크림"), ("25", "녹차 아이스크림", "향긋하고 달콤한 녹차 디저트")],
+        recommend="큰 산과 동물을 좋아하고, 예쁜 폭포와 자연 속에서 사진을 많이 찍고 싶은 어린이!",
+        note="추천 5일 동선은 1일차 시즈오카 시내 → 2일차 니혼다이라 및 후지산 전망 → 3일차 후지노미야·시라이토 폭포·세계유산센터 → 4일차 후지 사파리파크·다누키호수 → 5일차 여유 관광 및 귀국 준비예요. 2월에는 후지산 5합목 등산로와 고지대 도로가 통제될 수 있으니 무리하게 높은 곳까지 오르는 일정은 빼는 편이 좋아요.",
+        vote_label="시즈오카 + 후지노미야 + 후지산", vote_sub="후지산과 신비로운 폭포",
+        vote_img="50", map_q="Mount+Fuji+Japan", color="#8b5cf6", color2="#5b21b6",
     ),
     dict(
         id="hakodate", num="③", emoji="🐒", name="하코다테 + 아오모리 근교",
@@ -106,9 +108,9 @@ COMPARE = [
     ("①", "❄️", "나고야 + 시라카와고", "눈 마을 + 도시형 체험",
      "눈사람, 레고랜드, 기차(철도박물관), 수족관",
      "시라카와고까지 차량 약 2시간 30분 — 하루를 비워 두는 편이 좋아요."),
-    ("②", "🗻", "시즈오카 + 후지산", "후지산 절경 + 사파리·자연",
-     "후지산 사진, 동물 사파리, 로프웨이",
-     "후지산 지역과 시즈오카 시내를 함께 보려면 이동 계획이 필요하고, 날씨에 따라 후지산이 가려질 수 있어요."),
+    ("②", "🗻", "시즈오카 + 후지노미야 + 후지산", "후지산 절경 + 폭포·신사·사파리",
+     "시라이토 폭포, 혼구 센겐타이샤, 후지 사파리파크, 다누키호수",
+     "3일차 후지노미야(폭포·세계유산센터), 4일차 사파리·다누키호수로 나누면 이동이 편해요. 2월에는 5합목 등산로·고지대 도로가 통제될 수 있어요."),
     ("③", "🐒", "하코다테 + 아오모리 근교", "눈 + 야경 + 해산물 + 원숭이 온천",
      "온천 원숭이, 오징어 낚시, 별 모양 성, 네부타 박물관",
      "아오모리까지 신칸센을 넣으면 이동일이 하루 추가돼요. 5~6일이면 하코다테·오누마 중심 + 아오모리 선택(노보리베츠 제외)."),
@@ -120,7 +122,7 @@ COMPARE = [
 LOCATIONS = [
     ("❄️", "나고야", "35.1815, 136.9066", "Nagoya+Station+Japan"),
     ("❄️", "시라카와고", "36.2578, 136.9063", "Shirakawa-go+Japan"),
-    ("🗻", "시즈오카·후지산", "35.3606, 138.7274", "Mount+Fuji+Japan"),
+    ("🗻", "시즈오카·후지노미야", "35.2221, 138.6215", "Fujinomiya+Japan"),
     ("🐒", "하코다테", "41.7687, 140.7288", "Hakodate+Japan"),
     ("🐧", "기타큐슈·시모노세키", "33.9578, 130.9415", "Shimonoseki+Japan"),
 ]
@@ -211,6 +213,7 @@ main{padding:10px 0 60px}
 .act h5{font-size:16px}
 .act p{font-size:14.5px;color:var(--ink2);margin-top:3px}
 .foods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.foods.threeup{grid-template-columns:repeat(3,1fr)}
 .food{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .food figure{margin:0;background:#eef2f8}
 .food img{width:100%;aspect-ratio:1/1;object-fit:cover}
@@ -317,6 +320,7 @@ footer a{color:#475467}
   .act-body{padding:9px 10px 11px;gap:6px;flex-direction:column}
   .step{width:20px;height:20px;font-size:12px;margin:0}
   .foods{grid-template-columns:1fr 1fr;gap:8px}
+  .foods.threeup{grid-template-columns:1fr 1fr}
   .food h5{font-size:14px}
   .food p{font-size:12.5px}
   .opts{grid-template-columns:1fr 1fr}
@@ -343,7 +347,7 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🇯🇵 우리 가족의 일본 여행 선택 페이지</title>
-<meta name="description" content="이번 설날, 우리 가족이 갈 일본 여행지 4곳(나고야+시라카와고, 시즈오카+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키)을 사진으로 비교하고 아이들이 직접 투표하는 페이지.">
+<meta name="description" content="이번 설날, 우리 가족이 갈 일본 여행지 4곳(나고야+시라카와고, 시즈오카+후지노미야+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키)을 사진으로 비교하고 아이들이 직접 투표하는 페이지.">
 <meta name="theme-color" content="#0b1736">
 <meta property="og:title" content="🇯🇵 우리 가족의 일본 여행 선택 페이지">
 <meta property="og:description" content="이번 설날 어디로 떠나볼까? 사진으로 구경하고 우리 가족 여행지를 골라보세요.">
@@ -401,7 +405,8 @@ def build():
             out.append('    </article>\n')
         out.append('  </div>\n')
         out.append(f'  <h4 class="block-title">{html.escape(r["food_title"])}</h4>\n')
-        out.append('  <div class="foods">\n')
+        foods_cls = "foods threeup" if r.get("foods_cols") == 3 else "foods"
+        out.append(f'  <div class="{foods_cls}">\n')
         for code, name, body in r["foods"]:
             out.append('    <article class="food">\n')
             out.append(f'      <figure>{media(code, name + " 사진", "(max-width:640px) 45vw, 240px")}</figure>\n')
@@ -488,7 +493,7 @@ def build():
   var KEY='japan-family-trip-choice-v1';
   var PLACES={
     nagoya:{emoji:'\\u2744\\uFE0F',label:'\\uB098\\uACE0\\uC57C + \\uC2DC\\uB77C\\uCE74\\uC640\\uACE0',full:'\\u2744\\uFE0F \\uB098\\uACE0\\uC57C + \\uC2DC\\uB77C\\uCE74\\uC640\\uACE0'},
-    shizuoka:{emoji:'\\uD83D\\uDDFB',label:'\\uC2DC\\uC988\\uC624\\uCE74',full:'\\uD83D\\uDDFB \\uC2DC\\uC988\\uC624\\uCE74 + \\uD6C4\\uC9C0\\uC0B0'},
+    shizuoka:{emoji:'\\uD83D\\uDDFB',label:'\\uC2DC\\uC988\\uC624\\uCE74',full:'\\uD83D\\uDDFB \\uC2DC\\uC988\\uC624\\uCE74 + \\uD6C4\\uC9C0\\uB178\\uBBF8\\uC57C + \\uD6C4\\uC9C0\\uC0B0'},
     hakodate:{emoji:'\\uD83D\\uDC12',label:'\\uD558\\uCF54\\uB2E4\\uD14C',full:'\\uD83D\\uDC12 \\uD558\\uCF54\\uB2E4\\uD14C + \\uC544\\uC624\\uBAA8\\uB9AC \\uADFC\\uAD50'},
     kitakyushu:{emoji:'\\uD83D\\uDC27',label:'\\uAE30\\uD0C0\\uD050\\uC288',full:'\\uD83D\\uDC27 \\uAE30\\uD0C0\\uD050\\uC288 + \\uC2DC\\uBAA8\\uB178\\uC138\\uD0A4'}
   };

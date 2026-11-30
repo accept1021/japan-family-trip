@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🇯🇵 우리 가족의 일본 여행 선택 페이지</title>
-<meta name="description" content="이번 설날, 우리 가족이 갈 일본 여행지 4곳(나고야+시라카와고, 시즈오카+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키)을 사진으로 비교하고 아이들이 직접 투표하는 페이지.">
+<meta name="description" content="이번 설날, 우리 가족이 갈 일본 여행지 4곳(나고야+시라카와고, 시즈오카+후지노미야+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키)을 사진으로 비교하고 아이들이 직접 투표하는 페이지.">
 <meta name="theme-color" content="#0b1736">
 <meta property="og:title" content="🇯🇵 우리 가족의 일본 여행 선택 페이지">
 <meta property="og:description" content="이번 설날 어디로 떠나볼까? 사진으로 구경하고 우리 가족 여행지를 골라보세요.">
@@ -79,6 +79,7 @@ main{padding:10px 0 60px}
 .act h5{font-size:16px}
 .act p{font-size:14.5px;color:var(--ink2);margin-top:3px}
 .foods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.foods.threeup{grid-template-columns:repeat(3,1fr)}
 .food{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .food figure{margin:0;background:#eef2f8}
 .food img{width:100%;aspect-ratio:1/1;object-fit:cover}
@@ -185,6 +186,7 @@ footer a{color:#475467}
   .act-body{padding:9px 10px 11px;gap:6px;flex-direction:column}
   .step{width:20px;height:20px;font-size:12px;margin:0}
   .foods{grid-template-columns:1fr 1fr;gap:8px}
+  .foods.threeup{grid-template-columns:1fr 1fr}
   .food h5{font-size:14px}
   .food p{font-size:12.5px}
   .opts{grid-template-columns:1fr 1fr}
@@ -220,7 +222,7 @@ footer a{color:#475467}
     </div>
     <nav class="quick" aria-label="지역 바로가기">
       <a href="#nagoya">❄️ ① 나고야 + 시라카와고</a>
-      <a href="#shizuoka">🗻 ② 시즈오카 + 후지산</a>
+      <a href="#shizuoka">🗻 ② 시즈오카 + 후지노미야 + 후지산</a>
       <a href="#hakodate">🐒 ③ 하코다테 + 아오모리 근교</a>
       <a href="#kitakyushu">🐧 ④ 기타큐슈 + 시모노세키</a>
       <a class="vote" href="#vote">🏆 우리 가족 투표</a>
@@ -298,48 +300,57 @@ footer a{color:#475467}
 <section class="region" id="shizuoka" style="--c:#8b5cf6" aria-labelledby="h-shizuoka">
   <div class="region-head">
     <span class="num" aria-hidden="true">②</span>
-    <div><h2 id="h-shizuoka">🗻 시즈오카 + 후지산</h2>
-      <p class="tagline">커다란 산과 자연 탐험</p></div>
+    <div><h2 id="h-shizuoka">🗻 시즈오카 + 후지노미야 + 후지산</h2>
+      <p class="tagline">커다란 산과 폭포, 신기한 동물</p></div>
     <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Mount+Fuji+Japan" target="_blank" rel="noopener">📍 지도에서 보기</a>
   </div>
-  <h3 class="headline">커다란 후지산을 만나러 가요!</h3>
+  <h3 class="headline">🗻 후지산과 신비로운 폭포를 찾아서!</h3>
   <div class="intro">
     <h4>여기는 어떤 곳일까?</h4>
-    <p>일본에서 가장 유명한 산인 후지산이 있는 지역이에요. 하얀 눈을 쓴 후지산을 아주 가까이에서 볼 수 있어요.</p>
+    <p>일본에서 가장 유명한 산인 후지산이 있는 지역이에요. 후지노미야에서는 하얀 실처럼 흘러내리는 폭포와 후지산을 지키는 신사, 사파리파크까지 함께 만날 수 있어요. 하얀 눈을 쓴 후지산을 아주 가까이에서 볼 수 있어요.</p>
   </div>
   <div class="gallery">
     <figure><img class="" src="./assets/images/15.jpg" srcset="./assets/images/15-s.jpg 420w, ./assets/images/15.jpg 720w" sizes="(max-width:640px) 31vw, 300px" width="720" height="486" alt="호수 너머로 보이는 후지산" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
     <figure><img class="" src="./assets/images/16.jpg" srcset="./assets/images/16-s.jpg 420w, ./assets/images/16.jpg 1000w" sizes="(max-width:640px) 31vw, 300px" width="1000" height="641" alt="후지 사파리파크의 기린" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
-    <figure><img class="" src="./assets/images/17.jpg" srcset="./assets/images/17-s.jpg 420w, ./assets/images/17.jpg 960w" sizes="(max-width:640px) 31vw, 300px" width="960" height="640" alt="후지산 아래 눈 덮인 마을" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+    <figure><img class="" src="./assets/images/57.jpg" srcset="./assets/images/57-s.jpg 420w, ./assets/images/57.jpg 800w" sizes="(max-width:640px) 31vw, 300px" width="800" height="600" alt="후지노미야 시내에서 바라본 후지산" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
   </div>
   <h4 class="block-title">가서 할 수 있는 재미있는 것</h4>
   <div class="acts">
     <article class="act">
-      <figure><img class="" src="./assets/images/18.jpg" srcset="./assets/images/18-s.jpg 420w, ./assets/images/18.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="667" alt="시즈오카 + 후지산 체험 1: 후지산 사진 찍기" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <figure><img class="" src="./assets/images/50.jpg" srcset="./assets/images/50-s.jpg 420w, ./assets/images/50.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="750" alt="시즈오카 + 후지노미야 + 후지산 체험 1: 시라이토 폭포" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
       <div class="act-body"><span class="step" aria-hidden="true">1</span>
-        <div><h5>후지산 사진 찍기</h5><p>커다란 후지산과 예쁜 호수를 배경으로 가족사진을 찍어요!</p></div></div>
+        <div><h5>시라이토 폭포</h5><p>후지산의 지하수가 흘러나와 만들어진 아름다운 폭포예요. 폭포가 하얀 실처럼 여러 갈래로 흘러내려요.</p></div></div>
     </article>
     <article class="act">
-      <figure><img class="" src="./assets/images/19.jpg" srcset="./assets/images/19-s.jpg 420w, ./assets/images/19.jpg 800w" sizes="(max-width:640px) 45vw, 320px" width="800" height="640" alt="시즈오카 + 후지산 체험 2: 후지 사파리파크" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <figure><img class="" src="./assets/images/51.jpg" srcset="./assets/images/51-s.jpg 420w, ./assets/images/51.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="750" alt="시즈오카 + 후지노미야 + 후지산 체험 2: 후지산 혼구 센겐타이샤" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
       <div class="act-body"><span class="step" aria-hidden="true">2</span>
-        <div><h5>후지 사파리파크</h5><p>사파리 버스를 타고 사자와 기린 같은 동물들을 가까이에서 만나요.</p></div></div>
+        <div><h5>후지산 혼구 센겐타이샤</h5><p>후지산을 지키는 신을 모시는 신사예요. 맑은 샘물과 예쁜 연못도 볼 수 있어요.</p></div></div>
     </article>
     <article class="act">
-      <figure><img class="" src="./assets/images/20.jpg" srcset="./assets/images/20-s.jpg 420w, ./assets/images/20.jpg 900w" sizes="(max-width:640px) 45vw, 320px" width="900" height="900" alt="시즈오카 + 후지산 체험 3: 오시노핫카이" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <figure><img class="" src="./assets/images/52.jpg" srcset="./assets/images/52-s.jpg 420w, ./assets/images/52.jpg 845w" sizes="(max-width:640px) 45vw, 320px" width="845" height="634" alt="시즈오카 + 후지노미야 + 후지산 체험 3: 후지산 세계유산센터" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
       <div class="act-body"><span class="step" aria-hidden="true">3</span>
-        <div><h5>오시노핫카이</h5><p>맑고 신기한 물이 있는 예쁜 마을을 구경해요.</p></div></div>
+        <div><h5>후지산 세계유산센터</h5><p>후지산에 대해 재미있게 배울 수 있는 곳이에요. 건물도 독특하게 생겼어요.</p></div></div>
     </article>
     <article class="act">
-      <figure><img class="" src="./assets/images/21.jpg" srcset="./assets/images/21-s.jpg 420w, ./assets/images/21.jpg 586w" sizes="(max-width:640px) 45vw, 320px" width="586" height="416" alt="시즈오카 + 후지산 체험 4: 로프웨이 타기" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <figure><img class="" src="./assets/images/53.jpg" srcset="./assets/images/53-s.jpg 420w, ./assets/images/53.jpg 800w" sizes="(max-width:640px) 45vw, 320px" width="800" height="640" alt="시즈오카 + 후지노미야 + 후지산 체험 4: 후지 사파리파크" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
       <div class="act-body"><span class="step" aria-hidden="true">4</span>
-        <div><h5>로프웨이 타기</h5><p>케이블카를 타고 높은 곳에서 산과 바다를 구경해요.</p></div></div>
+        <div><h5>후지 사파리파크</h5><p>사파리 버스를 타고 사자와 기린을 가까이에서 만나요!</p></div></div>
+    </article>
+    <article class="act">
+      <figure><img class="" src="./assets/images/54.jpg" srcset="./assets/images/54-s.jpg 420w, ./assets/images/54.jpg 1000w" sizes="(max-width:640px) 45vw, 320px" width="1000" height="750" alt="시즈오카 + 후지노미야 + 후지산 체험 5: 다누키호수" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="act-body"><span class="step" aria-hidden="true">5</span>
+        <div><h5>다누키호수</h5><p>호수에 비친 후지산을 구경하고 아름다운 자연 속에서 산책해요.</p></div></div>
     </article>
   </div>
-  <h4 class="block-title">🍜 시즈오카에서 먹어볼 음식</h4>
-  <div class="foods">
+  <h4 class="block-title">🍜 시즈오카·후지노미야에서 먹어볼 음식</h4>
+  <div class="foods threeup">
     <article class="food">
       <figure><img class="" src="./assets/images/22.jpg" srcset="./assets/images/22-s.jpg 420w, ./assets/images/22.jpg 670w" sizes="(max-width:640px) 45vw, 240px" width="670" height="445" alt="시즈오카 오뎅 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
       <div class="fb"><h5>시즈오카 오뎅</h5><p>꼬치에 꽂은 따뜻한 어묵</p></div>
+    </article>
+    <article class="food">
+      <figure><img class="" src="./assets/images/55.jpg" srcset="./assets/images/55-s.jpg 420w, ./assets/images/55.jpg 1000w" sizes="(max-width:640px) 45vw, 240px" width="1000" height="667" alt="후지노미야 야키소바 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>후지노미야 야키소바</h5><p>쫄깃한 면으로 만든 지역 명물 볶음면</p></div>
     </article>
     <article class="food">
       <figure><img class="" src="./assets/images/23.jpg" srcset="./assets/images/23-s.jpg 420w, ./assets/images/23.jpg 500w" sizes="(max-width:640px) 45vw, 240px" width="500" height="500" alt="사쿠라에비 튀김 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
@@ -350,13 +361,17 @@ footer a{color:#475467}
       <div class="fb"><h5>장어덮밥</h5><p>달콤한 소스의 장어와 밥</p></div>
     </article>
     <article class="food">
+      <figure><img class="" src="./assets/images/56.jpg" srcset="./assets/images/56-s.jpg 420w, ./assets/images/56.jpg 1000w" sizes="(max-width:640px) 45vw, 240px" width="1000" height="750" alt="아사기리 고원 아이스크림 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
+      <div class="fb"><h5>아사기리 고원 아이스크림</h5><p>후지산 기슭의 우유로 만든 부드러운 아이스크림</p></div>
+    </article>
+    <article class="food">
       <figure><img class="" src="./assets/images/25.jpg" srcset="./assets/images/25-s.jpg 420w, ./assets/images/25.jpg 500w" sizes="(max-width:640px) 45vw, 240px" width="500" height="500" alt="녹차 아이스크림 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"></figure>
       <div class="fb"><h5>녹차 아이스크림</h5><p>향긋하고 달콤한 녹차 디저트</p></div>
     </article>
   </div>
   <div class="twocol">
-    <div class="rec"><h5>이런 친구에게 추천!</h5><p>큰 산과 동물을 좋아하고, 예쁜 자연 속에서 사진을 많이 찍고 싶은 어린이!</p></div>
-    <div class="note"><h5>부모님 참고 메모</h5><p>후지산은 날씨에 따라 구름에 가려질 수 있어요. 후지산 관광과 시즈오카 시내 관광은 이동 계획을 잘 세워야 해요.</p></div>
+    <div class="rec"><h5>이런 친구에게 추천!</h5><p>큰 산과 동물을 좋아하고, 예쁜 폭포와 자연 속에서 사진을 많이 찍고 싶은 어린이!</p></div>
+    <div class="note"><h5>부모님 참고 메모</h5><p>추천 5일 동선은 1일차 시즈오카 시내 → 2일차 니혼다이라 및 후지산 전망 → 3일차 후지노미야·시라이토 폭포·세계유산센터 → 4일차 후지 사파리파크·다누키호수 → 5일차 여유 관광 및 귀국 준비예요. 2월에는 후지산 5합목 등산로와 고지대 도로가 통제될 수 있으니 무리하게 높은 곳까지 오르는 일정은 빼는 편이 좋아요.</p></div>
   </div>
 </section>
 
@@ -507,7 +522,7 @@ footer a{color:#475467}
     <h3><span class="n" aria-hidden="true">1</span> 내가 가장 가고 싶은 여행지는?</h3>
     <div class="opts" role="radiogroup" aria-label="가장 가고 싶은 여행지">
       <label class="opt"><input type="radio" name="place" value="nagoya"><span class="box"><img class="" src="./assets/images/04.jpg" srcset="./assets/images/04-s.jpg 420w, ./assets/images/04.jpg 1000w" sizes="45vw, 320px" width="1000" height="667" alt="나고야 + 시라카와고 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">❄️ 나고야 + 시라카와고<small>눈 마을과 레고랜드</small></span></span></label>
-      <label class="opt"><input type="radio" name="place" value="shizuoka"><span class="box"><img class="" src="./assets/images/15.jpg" srcset="./assets/images/15-s.jpg 420w, ./assets/images/15.jpg 720w" sizes="45vw, 320px" width="720" height="486" alt="시즈오카 + 후지산 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🗻 시즈오카<small>후지산과 동물 사파리</small></span></span></label>
+      <label class="opt"><input type="radio" name="place" value="shizuoka"><span class="box"><img class="" src="./assets/images/50.jpg" srcset="./assets/images/50-s.jpg 420w, ./assets/images/50.jpg 1000w" sizes="45vw, 320px" width="1000" height="750" alt="시즈오카 + 후지노미야 + 후지산 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🗻 시즈오카 + 후지노미야 + 후지산<small>후지산과 신비로운 폭포</small></span></span></label>
       <label class="opt"><input type="radio" name="place" value="hakodate"><span class="box"><img class="" src="./assets/images/26.jpg" srcset="./assets/images/26-s.jpg 420w, ./assets/images/26.jpg 1000w" sizes="45vw, 320px" width="1000" height="668" alt="하코다테 + 아오모리 근교 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🐒 하코다테<small>눈과 온천 원숭이</small></span></span></label>
       <label class="opt"><input type="radio" name="place" value="kitakyushu"><span class="box"><img class="" src="./assets/images/38.jpg" srcset="./assets/images/38-s.jpg 420w, ./assets/images/38.jpg 1000w" sizes="45vw, 320px" width="1000" height="667" alt="기타큐슈 + 시모노세키 대표 사진" loading="lazy" decoding="async" onerror="this.style.display='none'"><span class="lb">🐧 기타큐슈<small>배와 펭귄 수족관</small></span></span></label>
     </div>
@@ -545,7 +560,7 @@ footer a{color:#475467}
     <thead><tr><th>지역</th><th>한 줄 특징</th><th>아이들이 좋아할 것</th><th>이동 팁</th></tr></thead>
     <tbody>
       <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">①</td><td class="cname">❄️ 나고야 + 시라카와고</td><td data-l="한 줄 특징" class="t1">눈 마을 + 도시형 체험</td><td data-l="아이들이 좋아할 것">눈사람, 레고랜드, 기차(철도박물관), 수족관</td><td data-l="이동 팁" class="t1">시라카와고까지 차량 약 2시간 30분 — 하루를 비워 두는 편이 좋아요.</td></tr>
-      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">②</td><td class="cname">🗻 시즈오카 + 후지산</td><td data-l="한 줄 특징" class="t1">후지산 절경 + 사파리·자연</td><td data-l="아이들이 좋아할 것">후지산 사진, 동물 사파리, 로프웨이</td><td data-l="이동 팁" class="t1">후지산 지역과 시즈오카 시내를 함께 보려면 이동 계획이 필요하고, 날씨에 따라 후지산이 가려질 수 있어요.</td></tr>
+      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">②</td><td class="cname">🗻 시즈오카 + 후지노미야 + 후지산</td><td data-l="한 줄 특징" class="t1">후지산 절경 + 폭포·신사·사파리</td><td data-l="아이들이 좋아할 것">시라이토 폭포, 혼구 센겐타이샤, 후지 사파리파크, 다누키호수</td><td data-l="이동 팁" class="t1">3일차 후지노미야(폭포·세계유산센터), 4일차 사파리·다누키호수로 나누면 이동이 편해요. 2월에는 5합목 등산로·고지대 도로가 통제될 수 있어요.</td></tr>
       <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">③</td><td class="cname">🐒 하코다테 + 아오모리 근교</td><td data-l="한 줄 특징" class="t1">눈 + 야경 + 해산물 + 원숭이 온천</td><td data-l="아이들이 좋아할 것">온천 원숭이, 오징어 낚시, 별 모양 성, 네부타 박물관</td><td data-l="이동 팁" class="t1">아오모리까지 신칸센을 넣으면 이동일이 하루 추가돼요. 5~6일이면 하코다테·오누마 중심 + 아오모리 선택(노보리베츠 제외).</td></tr>
       <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">④</td><td class="cname">🐧 기타큐슈 + 시모노세키</td><td data-l="한 줄 특징" class="t1">배·수족관·항구 산책</td><td data-l="아이들이 좋아할 것">5분 배 타기, 펭귄 수족관, 시장 초밥</td><td data-l="이동 팁" class="t1">가라토시장↔모지코는 약 5분 페리, 쓰노시마는 자동차 이동을 추천해요.</td></tr>
     </tbody>
@@ -563,7 +578,7 @@ footer a{color:#475467}
     <div class="locs">
       <div class="loc"><div class="ln">❄️ 나고야</div><div class="lc">35.1815, 136.9066</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Nagoya+Station+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
       <div class="loc"><div class="ln">❄️ 시라카와고</div><div class="lc">36.2578, 136.9063</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Shirakawa-go+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
-      <div class="loc"><div class="ln">🗻 시즈오카·후지산</div><div class="lc">35.3606, 138.7274</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Mount+Fuji+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
+      <div class="loc"><div class="ln">🗻 시즈오카·후지노미야</div><div class="lc">35.2221, 138.6215</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Fujinomiya+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
       <div class="loc"><div class="ln">🐒 하코다테</div><div class="lc">41.7687, 140.7288</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Hakodate+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
       <div class="loc"><div class="ln">🐧 기타큐슈·시모노세키</div><div class="lc">33.9578, 130.9415</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Shimonoseki+Japan" target="_blank" rel="noopener">지도 열기 ↗</a></div>
     </div>
@@ -587,7 +602,7 @@ footer a{color:#475467}
   var KEY='japan-family-trip-choice-v1';
   var PLACES={
     nagoya:{emoji:'\u2744\uFE0F',label:'\uB098\uACE0\uC57C + \uC2DC\uB77C\uCE74\uC640\uACE0',full:'\u2744\uFE0F \uB098\uACE0\uC57C + \uC2DC\uB77C\uCE74\uC640\uACE0'},
-    shizuoka:{emoji:'\uD83D\uDDFB',label:'\uC2DC\uC988\uC624\uCE74',full:'\uD83D\uDDFB \uC2DC\uC988\uC624\uCE74 + \uD6C4\uC9C0\uC0B0'},
+    shizuoka:{emoji:'\uD83D\uDDFB',label:'\uC2DC\uC988\uC624\uCE74',full:'\uD83D\uDDFB \uC2DC\uC988\uC624\uCE74 + \uD6C4\uC9C0\uB178\uBBF8\uC57C + \uD6C4\uC9C0\uC0B0'},
     hakodate:{emoji:'\uD83D\uDC12',label:'\uD558\uCF54\uB2E4\uD14C',full:'\uD83D\uDC12 \uD558\uCF54\uB2E4\uD14C + \uC544\uC624\uBAA8\uB9AC \uADFC\uAD50'},
     kitakyushu:{emoji:'\uD83D\uDC27',label:'\uAE30\uD0C0\uD050\uC288',full:'\uD83D\uDC27 \uAE30\uD0C0\uD050\uC288 + \uC2DC\uBAA8\uB178\uC138\uD0A4'}
   };
