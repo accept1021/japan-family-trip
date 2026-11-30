@@ -537,7 +537,7 @@ def build():
     out.append('<section class="parents" id="parents" aria-labelledby="h-parents">\n')
     out.append('  <h2 id="h-parents">🧭 부모님을 위한 한눈에 비교</h2>\n')
     out.append('  <p class="sub">설날 연휴에 4~6세 아이와 함께, <strong>렌터카 없이</strong> 대중교통과 일일투어만으로 간다면 — 무엇을 보고, 아이가 좋아할 것과 이동할 때 미리 알아둘 점을 정리했어요.</p>\n')
-    out.append('  <div class="tablewrap"><table>\n    <thead><tr><th>지역</th><th>한 줄 특징</th><th>아이들이 좋아할 것</th><th>렌터카 없이</th><th>어른이 미리 알아둘 점</th></tr></thead>\n    <tbody>\n')
+    out.append('  <div class="tablewrap"><table>\n    <thead><tr><th colspan="2">지역</th><th>한 줄 특징</th><th>아이들이 좋아할 것</th><th>렌터카 없이</th><th>어른이 미리 알아둘 점</th></tr></thead>\n    <tbody>\n')
     for num, emo, name, feat, kids, transit, caution in COMPARE:
         cls = {"매우 좋음": "p3", "좋음": "p2", "보통": "p1"}.get(transit, "p1")
         out.append(f'      <tr><td class="cnum" style="font-weight:800;color:#1e3a8a;white-space:nowrap">{num}</td>'
