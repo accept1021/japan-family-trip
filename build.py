@@ -45,7 +45,7 @@ REGIONS = [
                ("23", "사쿠라에비 튀김", "벚꽃처럼 예쁜 작은 새우 튀김"), ("24", "장어덮밥", "달콤한 소스의 장어와 밥"),
                ("56", "아사기리 고원 아이스크림", "후지산 기슭의 우유로 만든 부드러운 아이스크림"), ("25", "녹차 아이스크림", "향긋하고 달콤한 녹차 디저트")],
         recommend="큰 산과 동물을 좋아하고, 예쁜 폭포와 자연 속에서 사진을 많이 찍고 싶은 어린이!",
-        note="추천 5일 동선은 1일차 시즈오카 시내 → 2일차 니혼다이라 및 후지산 전망 → 3일차 후지노미야·시라이토 폭포·세계유산센터 → 4일차 후지 사파리파크·다누키호수 → 5일차 여유 관광 및 귀국 준비예요. 2월에는 후지산 5합목 등산로와 고지대 도로가 통제될 수 있으니 무리하게 높은 곳까지 오르는 일정은 빼는 편이 좋아요.",
+        note="추천 5일 동선은 1일차 시즈오카 시내 → 2일차 니혼다이라 및 후지산 전망 → 3일차 후지노미야·시라이토 폭포·세계유산센터 → 4일차 후지 사파리파크·다누키호수 → 5일차 여유 관광 및 귀국 준비예요. 동절기(겨울)에는 후지산 5합목 등산로와 고지대 도로가 통제될 수 있으니 무리하게 높은 곳까지 오르는 일정은 빼는 편이 좋아요.",
         vote_label="시즈오카 + 후지노미야 + 후지산", vote_sub="후지산과 신비로운 폭포",
         vote_img="50", map_q="Mount+Fuji+Japan", color="#8b5cf6", color2="#5b21b6",
     ),
@@ -170,7 +170,7 @@ COMPARE = [
      "시라카와고는 나고야 출발 버스투어(왕복 일일투어) 추천 — 편도 약 3시간."),
     ("②", "🗻", "시즈오카 + 후지노미야 + 후지산", "후지산 절경 + 폭포·신사·사파리",
      "시라이토 폭포, 혼구 센겐타이샤, 후지 사파리파크, 다누키호수", "보통",
-     "외곽 관광지 버스가 2시간 간격인 시간대가 있어요. 2월에는 5합목 등산로·고지대 도로가 통제될 수 있어요."),
+     "외곽 관광지 버스가 2시간 간격인 시간대가 있어요. 동절기에는 5합목 등산로·고지대 도로가 통제될 수 있어요."),
     ("③", "🐒", "하코다테 + 아오모리 근교", "눈 + 야경 + 해산물 + 원숭이 온천",
      "온천 원숭이, 오징어 낚시, 별 모양 성, 네부타 박물관", "좋음",
      "눈길과 추위 대비(방한·미끄럼 방지 신발). 아오모리까지 넣으면 이동일이 하루 늘어나 선택으로 두는 편이 좋아요."),
@@ -455,10 +455,10 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🇯🇵 우리 가족의 일본 여행 선택 페이지</title>
-<meta name="description" content="이번 설날, 우리 가족이 갈 일본 여행지 7곳(나고야+시라카와고, 시즈오카+후지노미야+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키, 벳푸+유후인+아프리칸 사파리, 돗토리+요나고+마쓰에, 히로시마+미야지마)을 사진으로 비교하고 아이들이 직접 투표하는 페이지. 렌터카 없이 대중교통으로 가는 일정이에요.">
+<meta name="description" content="우리 가족이 갈 일본 여행지 7곳(나고야+시라카와고, 시즈오카+후지노미야+후지산, 하코다테+아오모리 근교, 기타큐슈+시모노세키, 벳푸+유후인+아프리칸 사파리, 돗토리+요나고+마쓰에, 히로시마+미야지마)을 사진으로 비교하고 아이들이 직접 투표하는 페이지. 렌터카 없이 대중교통으로 가는 일정이에요.">
 <meta name="theme-color" content="#0b1736">
 <meta property="og:title" content="🇯🇵 우리 가족의 일본 여행 선택 페이지">
-<meta property="og:description" content="이번 설날 어디로 떠나볼까? 일본 후보 7곳을 사진으로 구경하고 우리 가족 여행지를 골라보세요.">
+<meta property="og:description" content="일본 후보 7곳을 사진으로 구경하고 우리 가족 여행지를 골라보세요.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%87%AF%F0%9F%87%B5%3C/text%3E%3C/svg%3E">
 <style>__CSS__</style>
@@ -472,10 +472,10 @@ def build():
     out = [HEAD.replace("__CSS__", CSS)]
     # hero
     out.append('<header class="hero">\n  <div class="wrap hero-inner">\n')
-    out.append('    <p class="kicker">설날 연휴 · 가족 여행 후보 7곳</p>\n')
+    out.append('    <p class="kicker">우리 가족 · 일본 여행 후보 7곳</p>\n')
     out.append("    <h1>🇯🇵 우리 가족의 일본 여행 선택 페이지</h1>\n")
-    out.append('    <p class="hero-sub">이번 설날 어디로 떠나볼까?</p>\n')
-    out.append('    <p class="hero-lead">이번 설날에는 일본으로 여행을 떠나요! 눈 덮인 마을, 커다란 후지산, 사자와 기린이 있는 사파리, 바다 위의 빨간 문까지. 사진을 구경하고 가장 가고 싶은 곳을 골라보세요.</p>\n')
+    out.append('    <p class="hero-sub">어디로 떠나볼까?</p>\n')
+    out.append('    <p class="hero-lead">일본으로 가족 여행을 떠나요! 눈 덮인 마을, 커다란 후지산, 사자와 기린이 있는 사파리, 바다 위의 빨간 문까지. 사진을 구경하고 가장 가고 싶은 곳을 골라보세요.</p>\n')
     out.append('    <div class="hero-pics">\n')
     for code, alt in (("04", "눈 덮인 시라카와고 마을"), ("15", "호수 너머의 후지산"), ("61", "아프리칸 사파리의 사자")):
         out.append(f'      <figure>{media(code, alt, "(max-width:640px) 30vw, 280px")}</figure>\n')
@@ -573,7 +573,7 @@ def build():
     # parents
     out.append('<section class="parents" id="parents" aria-labelledby="h-parents">\n')
     out.append('  <h2 id="h-parents">🧭 부모님을 위한 한눈에 비교</h2>\n')
-    out.append('  <p class="sub">설날 연휴에 4~6세 아이와 함께, <strong>렌터카 없이</strong> 대중교통과 일일투어만으로 간다면 — 무엇을 보고, 아이가 좋아할 것과 이동할 때 미리 알아둘 점을 정리했어요.</p>\n')
+    out.append('  <p class="sub">4~6세 아이와 함께, <strong>렌터카 없이</strong> 대중교통과 일일투어만으로 간다면 — 무엇을 보고, 아이가 좋아할 것과 이동할 때 미리 알아둘 점을 정리했어요.</p>\n')
     out.append('  <div class="tablewrap"><table>\n    <thead><tr><th colspan="2">지역</th><th>한 줄 특징</th><th>아이들이 좋아할 것</th><th>렌터카 없이</th><th>어른이 미리 알아둘 점</th></tr></thead>\n    <tbody>\n')
     for num, emo, name, feat, kids, transit, caution in COMPARE:
         cls = {"매우 좋음": "p3", "좋음": "p2", "보통": "p1"}.get(transit, "p1")
